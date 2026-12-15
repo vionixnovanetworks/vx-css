@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vx desk: radial menu, shortcuts, workspace, windows, split view</title>
+<link rel="stylesheet" href="../dist/vx.css"><link rel="stylesheet" href="../css/pro.css"></head>
+<body class="bg-bg text-fg"><main class="max-w-5xl mx-auto p-6 grid gap-8">
+<header><h1 class="text-3xl font-bold">Desk kit</h1><p class="text-muted-fg">Press <kbd class="vx-kbd">Ctrl</kbd> <kbd class="vx-kbd">/</kbd> or <kbd class="vx-kbd">?</kbd> for the shortcut list.</p>
+<button class="vx-btn mt-3" id="helpbtn" type="button" data-vx-shortcut="mod+shift+h" data-shortcut-desc="Click the demo help button">Help button (Ctrl+Shift+H)</button> <span id="sclog" class="text-sm text-muted-fg" role="status"></span></header>
+
+<section aria-labelledby="h1"><h2 id="h1" class="text-xl font-semibold mb-2">1. Radial context menu (5 styles)</h2>
+<label class="text-sm">Style <select id="radStyle" class="vx-input" style="width:auto;display:inline-block"><option value="pie">Glass pie</option><option value="liquid">Liquid orbit</option><option value="fan">Spring fan</option><option value="radar">Neon radar</option><option value="rings">Two-level rings</option></select></label>
+<div id="rad" class="vx-card p-10 mt-2 text-center text-muted-fg" data-style="pie" data-vx-radial='[{"id":"copy","label":"Copy","icon":"copy"},{"id":"edit","label":"Edit","icon":"edit"},{"id":"share","label":"Share","icon":"share"},{"id":"star","label":"Favourite","icon":"star"},{"id":"pin","label":"Pin","icon":"pin"},{"id":"del","label":"Delete","icon":"trash","danger":true}]'>Right-click (or long-press) here <span id="radout" class="block mt-2 font-semibold text-fg"></span></div></section>
+
+<section aria-labelledby="h2"><h2 id="h2" class="text-xl font-semibold mb-2">2. Workspace panels (drag, resize, saved layout)</h2>
+<div class="flex flex-wrap gap-2 mb-2"><button class="vx-btn vx-btn-sm" id="wsSave" type="button">Save as "Layout A"</button><button class="vx-btn vx-btn-sm" id="wsRand" type="button">Scramble</button><button class="vx-btn vx-btn-sm" id="wsLoad" type="button">Load "Layout A"</button><button class="vx-btn vx-btn-sm" id="wsReset" type="button">Reset</button></div>
+<div id="ws" data-vx-workspace data-persist="demo-ws" data-grid="20" style="height:24rem">
+<div data-panel="stats" data-title="Stats" data-x="20" data-y="20" data-w="260" data-h="160"><p class="text-3xl font-bold">2,840</p><p class="text-sm text-muted-fg">Total users</p></div>
+<div data-panel="chart" data-title="Traffic" data-x="300" data-y="20" data-w="320" data-h="200"><div data-vx-chart="area" data-values="[3,5,4,8,6,9,7]"></div></div>
+<div data-panel="notes" data-title="Notes" data-x="20" data-y="200" data-w="260" data-h="150"><p>Drag the title, resize the corner, or focus a title and use arrow keys.</p></div></div></section>
+
+<section aria-labelledby="h3"><h2 id="h3" class="text-xl font-semibold mb-2">3. Window manager</h2>
+<div class="flex flex-wrap gap-2 mb-2"><button class="vx-btn vx-btn-sm" id="winNew" type="button">New window</button><button class="vx-btn vx-btn-sm" id="winTile" type="button">Tile</button><button class="vx-btn vx-btn-sm" id="winCascade" type="button">Cascade</button></div>
+<div id="win" data-vx-windows style="height:26rem"><div data-panel="a" data-title="Files" data-x="20" data-y="20" data-w="280" data-h="190"><p>Drag me to the left, right or top edge to snap.</p></div><div data-panel="b" data-title="Terminal" data-x="320" data-y="60" data-w="300" data-h="180"><pre class="text-sm">$ vx build</pre></div></div></section>
+
+<section aria-labelledby="h4"><h2 id="h4" class="text-xl font-semibold mb-2">4. Split view (independent scrolling)</h2>
+<div id="sp" data-vx-split="horizontal" style="height:14rem;border:1px solid var(--vx-color-border);border-radius:.75rem"><div id="spA" class="p-3"><p>Left pane</p></div><div id="spB" class="p-3"><p>Right pane</p></div></div></section>
+</main>
+<script src="../dist/vx.ui.js"></script><script src="../dist/vx.pro.js"></script>
+<script>
+document.getElementById('helpbtn').addEventListener('click',function(){document.getElementById('sclog').textContent='Help button clicked'});
+var radEl=document.getElementById('rad'),flat=radEl.getAttribute('data-vx-radial');
+var rings='[{"id":"edit","label":"Edit","icon":"edit","sub":[{"id":"rename","label":"Rename","icon":"rename"},{"id":"dup","label":"Duplicate","icon":"duplicate"},{"id":"move","label":"Move","icon":"move"}]},{"id":"share","label":"Share","icon":"share","sub":[{"id":"link","label":"Link","icon":"link"},{"id":"mail","label":"Email","icon":"mail"},{"id":"export","label":"Export","icon":"download"}]},{"id":"star","label":"Favourite","icon":"star"},{"id":"archive","label":"Archive","icon":"archive","sub":[{"id":"arch","label":"Archive","icon":"archive"},{"id":"bin","label":"Bin","icon":"trash"}]},{"id":"del","label":"Delete","icon":"trash","danger":true}]';
+document.getElementById('radStyle').addEventListener('change',function(e){var v=e.target.value;radEl.setAttribute('data-style',v);radEl.setAttribute('data-vx-radial',v==='rings'?rings:flat)});
+radEl.addEventListener('vx:radial',function(e){document.getElementById('radout').textContent='Chose: '+e.detail.label+(e.detail.parent?' (in '+e.detail.parent+')':'')});
+for(var i=1;i<=40;i++){['spA','spB'].forEach(function(id){var p=document.createElement('p');p.textContent=id+' line '+i;document.getElementById(id).appendChild(p)})}
+var ws=document.getElementById('ws');
+document.getElementById('wsSave').onclick=function(){ws.__vxDesk.saveAs('Layout A')};
+document.getElementById('wsLoad').onclick=function(){ws.__vxDesk.applyNamed('Layout A')};
+document.getElementById('wsReset').onclick=function(){ws.__vxDesk.reset()};
+document.getElementById('wsRand').onclick=function(){var l=ws.__vxDesk.layout();Object.keys(l).forEach(function(k,i){l[k].x=300-i*100;l[k].y=200-i*60});ws.__vxDesk.apply(l)};
+var wm=document.getElementById('win'),n=0;
+document.getElementById('winNew').onclick=function(){n++;wm.__vxDesk.open({title:'Window '+n,text:'Hello from window '+n})};
+document.getElementById('winTile').onclick=function(){wm.__vxDesk.tile()};
+document.getElementById('winCascade').onclick=function(){wm.__vxDesk.cascade()};
+VXPro.shortcuts.register('g d',function(){document.getElementById('sclog').textContent='Went to dashboard (g then d)'},{desc:'Go to dashboard',group:'Navigation'});
+</script></body></html>

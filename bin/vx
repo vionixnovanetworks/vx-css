@@ -1,0 +1,181 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+/**
+ * vx - command line for vx-css.  Needs PHP 8.0+ only (no Node, no Composer).
+ *
+ *   php bin/vx build            scan the content files, write dist/vx.css (+ .min.css, runtime)
+ *   php bin/vx build --full     also write dist/vx.full.css, the prebuilt "common classes" file
+ *   php bin/vx watch            rebuild whenever a content file, rule or css file changes
+ *   php bin/vx css "md:p-4 hover:bg-primary"   print the CSS for some classes
+ *   php bin/vx check            verify rules.json and the config
+ */
+
+spl_autoload_register(static function (string $class): void {
+    if (strncmp($class, 'Vx\\', 3) === 0) {
+        $file = __DIR__ . '/../src/' . str_replace('\\', '/', substr($class, 3)) . '.php';
+        if (is_file($file)) {
+            require $file;
+        }
+    }
+});
+
+use Vx\Engine;
+
+function out(string $s): void
+{
+    fwrite(STDOUT, $s . "\n");
+}
+
+function fail(string $s): void
+{
+    fwrite(STDERR, "vx: $s\n");
+    exit(1);
+}
+
+$args = array_slice($argv, 1);
+$opts = [];
+$pos = [];
+foreach ($args as $a) {
+    if (strncmp($a, '--', 2) === 0) {
+        $kv = explode('=', substr($a, 2), 2);
+        $opts[$kv[0]] = $kv[1] ?? true;
+    } else {
+        $pos[] = $a;
+    }
+}
+$cmd = $pos[0] ?? 'help';
+$configPath = (string)($opts['config'] ?? (getcwd() . DIRECTORY_SEPARATOR . 'vx.config.json'));
+if (!is_file($configPath)) {
+    $configPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'vx.config.json';
+}
+
+function writeFile(string $path, string $data): void
+{
+    $dir = dirname($path);
+    if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        fail("cannot create $dir");
+    }
+    if (file_put_contents($path, $data) === false) {
+        fail("cannot write $path");
+    }
+}
+
+function kb(string $s): string
+{
+    return number_format(strlen($s) / 1024, 1) . ' KB';
+}
+
+function build(Engine $vx, array $opts): void
+{
+    $t = microtime(true);
+    if (!empty($opts['bundles'])) {
+        $vx->useBundles($opts['bundles'] === true ? ['all'] : explode(',', (string)$opts['bundles']));
+    }
+    $files = $vx->contentFiles();
+    $classes = $vx->scanContent();
+    $outPath = $vx->path((string)$vx->config['output']);
+    $min = preg_replace('/\.css$/', '.min.css', $outPath);
+
+    $css = $vx->build($classes, false);
+    $cssMin = $vx->build($classes, true);
+    writeFile($outPath, $css);
+    writeFile($min, $cssMin);
+    out(sprintf('  %-26s %9s  (%d files scanned)', basename($outPath), kb($css), count($files)));
+    out(sprintf('  %-26s %9s', basename($min), kb($cssMin)));
+
+    if (!empty($opts['full'])) {
+        $full = array_values(array_unique(array_merge($vx->commonClasses(), $classes)));
+        $dir = dirname($outPath);
+        $fullCss = $vx->build($full, false);
+        $fullMin = $vx->build($full, true);
+        writeFile($dir . DIRECTORY_SEPARATOR . 'vx.full.css', $fullCss);
+        writeFile($dir . DIRECTORY_SEPARATOR . 'vx.full.min.css', $fullMin);
+        out(sprintf('  %-26s %9s  (%d classes)', 'vx.full.css', kb($fullCss), count($full)));
+        out(sprintf('  %-26s %9s', 'vx.full.min.css', kb($fullMin)));
+    }
+
+    $dir = dirname($outPath);
+    $runtime = $vx->runtimeJs();
+    writeFile($dir . DIRECTORY_SEPARATOR . 'vx.runtime.js', $runtime);
+    out(sprintf('  %-26s %9s', 'vx.runtime.js', kb($runtime)));
+    $ui = $vx->res('js') . DIRECTORY_SEPARATOR . 'vx-ui.js';
+    if (is_file($ui)) {
+        copy($ui, $dir . DIRECTORY_SEPARATOR . 'vx.ui.js');
+        out(sprintf('  %-26s %9s', 'vx.ui.js', kb((string)file_get_contents($ui))));
+    }
+    $pro = $vx->res('js') . DIRECTORY_SEPARATOR . 'vx-pro.js';
+    if (is_file($pro)) {
+        copy($pro, $dir . DIRECTORY_SEPARATOR . 'vx.pro.js');
+        out(sprintf('  %-26s %9s', 'vx.pro.js', kb((string)file_get_contents($pro))));
+    }
+    out(sprintf('done in %.0f ms, %d class candidates', (microtime(true) - $t) * 1000, count($classes)));
+}
+
+try {
+    switch ($cmd) {
+        case 'build':
+            $vx = Engine::fromFile($configPath);
+            out('vx build');
+            build($vx, $opts);
+            break;
+
+        case 'watch':
+            $vx = Engine::fromFile($configPath);
+            out('vx watch (Ctrl+C to stop)');
+            $last = '';
+            while (true) {
+                clearstatcache();
+                $watch = array_merge($vx->contentFiles(), glob($vx->root . '/css/*.css') ?: [], glob($vx->root . '/js/*.js') ?: [],
+                    [$vx->path($vx->config['rules']), $configPath]);
+                $sig = '';
+                foreach ($watch as $f) {
+                    $sig .= $f . filemtime($f) . ';';
+                }
+                if ($sig !== $last) {
+                    $last = $sig;
+                    try {
+                        $vx = Engine::fromFile($configPath);
+                        build($vx, $opts);
+                    } catch (Throwable $e) {
+                        fwrite(STDERR, 'vx: ' . $e->getMessage() . "\n");
+                    }
+                }
+                sleep(1);
+            }
+            // no break: the loop only ends with Ctrl+C
+
+        case 'css':
+            $vx = Engine::fromFile($configPath);
+            $list = implode(' ', array_slice($pos, 1));
+            if ($list === '') {
+                fail('usage: vx css "p-4 md:hover:bg-primary"');
+            }
+            echo $vx->explain($list);
+            break;
+
+        case 'pwa':
+            require_once dirname(__DIR__) . '/src/Pwa.php';
+            $cfg = json_decode((string)file_get_contents($configPath), true) ?: [];
+            $outDir = (string)($opts['out'] ?? 'pwa');
+            foreach (\Vx\Pwa::build($cfg, $outDir, (string)($opts['icon'] ?? '')) as $f) {
+                out('wrote ' . $f);
+            }
+            out("\nCopy these files to your web root (the service worker must be served from the folder it controls).");
+            break;
+
+        case 'check':
+            $vx = Engine::fromFile($configPath);
+            $n = count($vx->rules->static) + count($vx->rules->dynamic);
+            out(sprintf('ok: %d rules (%d static, %d dynamic), %d colours',
+                $n, count($vx->rules->static), count($vx->rules->dynamic), count($vx->config['theme']['colors'] ?? [])));
+            break;
+
+        default:
+            out("vx-css " . Engine::VERSION);
+            out('commands: build [--full] | watch | css "<classes>" | check   (option: --config=path)');
+    }
+} catch (Throwable $e) {
+    fail($e->getMessage());
+}

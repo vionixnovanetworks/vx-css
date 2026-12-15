@@ -1,0 +1,15 @@
+<div class="vx-settings">
+  <nav class="vx-settings-nav" aria-label="Settings"><a class="vx-admin-link is-active" href="#profile">Profile</a><a class="vx-admin-link" href="#security">Security</a><a class="vx-admin-link" href="#notifications">Notifications</a><a class="vx-admin-link" href="#billing">Billing</a></nav>
+  <div class="space-y-6">
+    <form id="profile" class="vx-card p-6 grid gap-4" data-vx-validate novalidate data-post="/settings/profile" data-swap="none" data-success-toast="Profile saved">
+      <h2 class="text-lg font-semibold">Profile</h2>
+      <div class="grid md:grid-cols-2 gap-4"><div class="vx-field"><label class="vx-label" for="st-name">Name</label><input class="vx-input" id="st-name" name="name" required value="Alex Tan"></div><div class="vx-field"><label class="vx-label" for="st-email">Email</label><input class="vx-input" id="st-email" name="email" type="email" required value="alex@example.com"></div></div>
+      <div class="vx-field"><label class="vx-label" for="st-bio">Bio</label><textarea class="vx-input" id="st-bio" name="bio" rows="3" maxlength="200"></textarea></div>
+      <div><button class="vx-btn vx-btn-primary" type="submit">Save changes</button></div>
+    </form>
+    <div id="notifications" class="vx-card p-6 grid gap-3"><h2 class="text-lg font-semibold">Notifications</h2>
+      <label class="flex items-center justify-between"><span>Email me about new activity</span><input type="checkbox" role="switch" checked></label>
+      <label class="flex items-center justify-between"><span>Weekly summary</span><input type="checkbox" role="switch"></label></div>
+    <div id="security" class="vx-card p-6 grid gap-3"><h2 class="text-lg font-semibold">Danger zone</h2><p class="text-sm text-muted-fg">Deleting your account removes all data.</p><div><button class="vx-btn vx-btn-danger" data-delete="/account" data-confirm="Delete your account permanently?" data-redirect="/goodbye">Delete account</button></div></div>
+  </div>
+</div>

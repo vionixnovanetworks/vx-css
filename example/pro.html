@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css pro components</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script>
+  // Lets the "async" demo work when this file is opened straight from disk (file://); on a real server your own URL is used.
+  if (location.protocol === 'file:') {
+    var _f = window.fetch;
+    window.fetch = function (u) {
+      if (String(u).indexOf('demo-api.json') === 0) {
+        var q = decodeURIComponent(String(u).split('q=')[1] || '').toLowerCase();
+        var all = [["kl","Kuala Lumpur"],["pj","Petaling Jaya"],["jb","Johor Bahru"],["pg","Penang"],["ip","Ipoh"],["kk","Kota Kinabalu"],["ku","Kuching"],["ml","Melaka"],["sa","Shah Alam"]];
+        var data = all.filter(function (c) { return c[1].toLowerCase().indexOf(q) >= 0; }).map(function (c) { return { value: c[0], label: c[1] }; });
+        return new Promise(function (ok) { setTimeout(function () { ok({ json: function () { return Promise.resolve(data); } }); }, 250); });
+      }
+      return _f.apply(this, arguments);
+    };
+  }
+</script>
+
+<script src="../dist/vx.ui.js" defer></script>
+<!-- The pro pack: date picker, combobox, data table, kanban, calendar, gantt, context menu, command palette, file manager, editor -->
+<script src="../dist/vx.pro.js" defer></script>
+</head>
+<body class="min-h-screen">
+
+<header class="vx-navbar">
+  <a href="index.html" class="flex items-center gap-2 font-bold text-lg">
+    <span class="size-8 rounded-lg bg-gradient-to-br from-primary to-accent grid place-items-center text-white text-sm">vx</span> vx-css <span class="vx-badge vx-badge-accent">PRO</span>
+  </a>
+  <nav class="hidden lg:flex gap-1 ml-4 text-sm">
+    <a class="vx-nav-link" href="editor.html">Full editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="#dates">Dates</a><a class="vx-nav-link" href="#combo">Combobox</a><a class="vx-nav-link" href="#table">Data table</a>
+    <a class="vx-nav-link" href="#kanban">Kanban</a><a class="vx-nav-link" href="#calendar">Calendar</a><a class="vx-nav-link" href="#gantt">Gantt</a>
+    <a class="vx-nav-link" href="#menus">Menus</a><a class="vx-nav-link" href="#files">Files</a><a class="vx-nav-link" href="#editor">Editor</a>
+  </nav>
+  <div class="ml-auto flex items-center gap-2">
+    <button class="vx-btn vx-btn-outline vx-btn-sm" data-vx-command-open="#cmd">Search <span class="vx-kbd">Ctrl K</span></button>
+    <button class="vx-btn vx-btn-ghost vx-btn-sm" data-vx-dark-toggle aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<main class="vx-container py-12 space-y-20">
+
+<div class="space-y-2">
+  <h1 class="text-4xl font-extrabold tracking-tight">Pro components</h1>
+  <p class="text-muted-fg max-w-2xl">The components developers most often have to build themselves. Pure HTML plus data attributes: no React, no build step, keyboard and screen-reader friendly, and they follow your theme and dark mode.</p>
+</div>
+
+<!-- ============ DATES ============ -->
+<section id="dates" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Date picker &amp; range picker</h2>
+  <p class="text-sm text-muted-fg">Arrow keys move by day and week, PageUp/PageDown by month, Home/End by week edges. Type a date or pick one. <code class="vx-kbd">data-min</code>, <code class="vx-kbd">data-max</code>, <code class="vx-kbd">data-format</code>, <code class="vx-kbd">data-locale</code> are supported.</p>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="vx-field"><label class="vx-label" for="d1">Single date</label><input id="d1" class="vx-input" data-vx-datepicker placeholder="Pick a date" data-format="DD MMM YYYY"></div>
+    <div class="vx-field"><label class="vx-label" for="d2">Date range</label><input id="d2" class="vx-input" data-vx-datepicker data-range placeholder="Start – end"></div>
+    <div class="vx-field"><label class="vx-label" for="d3">Limited (Dec 2026 only), Sunday start</label><input id="d3" class="vx-input" data-vx-datepicker data-min="2026-12-05" data-max="2026-12-28" data-week-start="0" placeholder="DD/MM/YYYY" data-format="DD/MM/YYYY"></div>
+  </div>
+  <p class="text-sm">Selected: <output id="d-out" class="font-mono text-primary">(nothing yet)</output></p>
+</section>
+
+<!-- ============ COMBOBOX ============ -->
+<section id="combo" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Combobox &amp; multi-select</h2>
+  <p class="text-sm text-muted-fg">Searchable, keyboard driven, groups, "create new", and async loading from your server with <code class="vx-kbd">data-source</code>. Submits normal form values.</p>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="vx-field"><label class="vx-label" for="c1">Country</label>
+      <input id="c1" name="country" data-vx-combobox placeholder="Search…" data-value="MY" data-options='[{"value":"MY","label":"Malaysia","group":"Asia"},{"value":"SG","label":"Singapore","group":"Asia"},{"value":"ID","label":"Indonesia","group":"Asia"},{"value":"JP","label":"Japan","group":"Asia"},{"value":"GB","label":"United Kingdom","group":"Europe"},{"value":"FR","label":"France","group":"Europe"},{"value":"DE","label":"Germany","group":"Europe"}]'></div>
+    <div class="vx-field"><label class="vx-label" for="c2">Skills (multi, can create)</label>
+      <input id="c2" name="skills" data-vx-combobox data-multiple data-create placeholder="Add skills" data-value="PHP,MySQL" data-options='["PHP","Laravel","CodeIgniter","MySQL","JavaScript","Design","Photoshop"]'></div>
+    <div class="vx-field"><label class="vx-label" for="c3">Async (demo source)</label>
+      <input id="c3" name="city" data-vx-combobox data-multiple placeholder="Type to search…" data-source="demo-api.json?q="></div>
+  </div>
+</section>
+
+<!-- ============ DATA TABLE ============ -->
+<section id="table" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Data table</h2>
+  <p class="text-sm text-muted-fg">Sort (click headers), search, paginate, select rows, resize columns (drag the header edge), pinned first column, sticky header, and a keyboard grid (arrows, Space to select, Enter on a header to sort).</p>
+  <div class="flex items-center gap-3"><input id="tq" class="vx-input max-w-xs" type="search" placeholder="Search students…" aria-label="Search table"><output id="t-out" class="text-sm text-muted-fg"></output></div>
+  <table id="students" class="vx-table" data-vx-datatable data-page-size="6" data-selectable data-resizable data-search="#tq" data-max-height="22rem">
+    <thead><tr><th data-sort="text" data-pin>Student</th><th data-sort="text">Class</th><th data-sort="number">Score</th><th data-sort="date">Joined</th><th data-sort="text">Status</th><th data-sort="number" class="text-right">Fees</th></tr></thead>
+    <tbody>
+      <tr><td class="font-medium">Aisha Rahman</td><td>Form 4A</td><td>92</td><td>2024-01-15</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 1,200</td></tr>
+      <tr><td class="font-medium">Daniel Lim</td><td>Form 5B</td><td>78</td><td>2023-06-02</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 980</td></tr>
+      <tr><td class="font-medium">Priya Nair</td><td>Form 4A</td><td>85</td><td>2024-03-20</td><td><span class="vx-badge vx-badge-warning">Trial</span></td><td class="text-right tabular-nums">RM 0</td></tr>
+      <tr><td class="font-medium">Hafiz Ismail</td><td>Form 3C</td><td>64</td><td>2022-11-11</td><td><span class="vx-badge vx-badge-danger">Overdue</span></td><td class="text-right tabular-nums">RM 2,400</td></tr>
+      <tr><td class="font-medium">Mei Ling Tan</td><td>Form 5B</td><td>97</td><td>2023-01-30</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 1,150</td></tr>
+      <tr><td class="font-medium">Arun Kumar</td><td>Form 3C</td><td>71</td><td>2024-08-09</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 860</td></tr>
+      <tr><td class="font-medium">Sofia Wong</td><td>Form 4A</td><td>88</td><td>2022-05-25</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 1,320</td></tr>
+      <tr><td class="font-medium">Zul Hakim</td><td>Form 5B</td><td>59</td><td>2024-10-01</td><td><span class="vx-badge vx-badge-warning">Trial</span></td><td class="text-right tabular-nums">RM 0</td></tr>
+      <tr><td class="font-medium">Nurul Huda</td><td>Form 3C</td><td>90</td><td>2023-09-14</td><td><span class="vx-badge vx-badge-danger">Overdue</span></td><td class="text-right tabular-nums">RM 1,750</td></tr>
+      <tr><td class="font-medium">Ethan Cheong</td><td>Form 4A</td><td>81</td><td>2024-02-04</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 1,010</td></tr>
+      <tr><td class="font-medium">Farah Aziz</td><td>Form 5B</td><td>94</td><td>2021-12-18</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 1,500</td></tr>
+      <tr><td class="font-medium">Ravi Chandran</td><td>Form 3C</td><td>67</td><td>2023-04-07</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 920</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ KANBAN + SORTABLE ============ -->
+<section id="kanban" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Kanban &amp; drag-and-drop lists</h2>
+  <p class="text-sm text-muted-fg">Drag cards between columns with mouse or touch (long-press). Keyboard: focus a card, <span class="vx-kbd">Space</span> to pick up, arrows to move, <span class="vx-kbd">Space</span> to drop, <span class="vx-kbd">Esc</span> to cancel.</p>
+  <div class="vx-kanban">
+    <section class="vx-kanban-col"><header>To do <span data-count>0</span></header>
+      <div class="vx-kanban-list" data-vx-sortable data-group="board">
+        <article class="vx-kanban-card"><h4>Design login page</h4><p>Wireframes + dark mode</p><span class="vx-badge vx-badge-info">Design</span></article>
+        <article class="vx-kanban-card"><h4>Write API docs</h4><p>Endpoints for orders</p><span class="vx-badge vx-badge-neutral">Docs</span></article>
+        <article class="vx-kanban-card"><h4>Set up licence server</h4><p>Per-site keys</p><span class="vx-badge vx-badge-warning">Backend</span></article>
+      </div></section>
+    <section class="vx-kanban-col"><header>In progress <span data-count>0</span></header>
+      <div class="vx-kanban-list" data-vx-sortable data-group="board">
+        <article class="vx-kanban-card"><h4>Installer wizard</h4><p>Database step</p><span class="vx-badge vx-badge-warning">Backend</span></article>
+        <article class="vx-kanban-card"><h4>Theme switcher</h4><p>Ocean, sunset, forest</p><span class="vx-badge vx-badge-info">Design</span></article>
+      </div></section>
+    <section class="vx-kanban-col"><header>Done <span data-count>0</span></header>
+      <div class="vx-kanban-list" data-vx-sortable data-group="board">
+        <article class="vx-kanban-card"><h4>CSS engine</h4><p>PHP + JS parity tests</p><span class="vx-badge vx-badge-success">Core</span></article>
+      </div></section>
+  </div>
+  <p class="text-sm text-muted-fg">Last move: <output id="k-out" class="font-mono">none</output></p>
+
+  <div class="grid md:grid-cols-2 gap-6 pt-4">
+    <div>
+      <h3 class="font-semibold mb-2">Sortable list with handles</h3>
+      <ul class="vx-sortable-list" data-vx-sortable data-group="todo" data-handle=".vx-handle">
+        <li class="flex items-center gap-3"><span class="vx-handle" aria-hidden="true">⋮⋮</span> Buy milk</li>
+        <li class="flex items-center gap-3"><span class="vx-handle" aria-hidden="true">⋮⋮</span> Review pull request</li>
+        <li class="flex items-center gap-3"><span class="vx-handle" aria-hidden="true">⋮⋮</span> Call the client</li>
+        <li class="flex items-center gap-3"><span class="vx-handle" aria-hidden="true">⋮⋮</span> Ship v0.2</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold mb-2">Reorder anywhere in the card</h3>
+      <ul class="vx-sortable-list" data-vx-sortable data-group="plain">
+        <li>First item</li><li>Second item</li><li>Third item</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section id="calendar" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Event calendar</h2>
+  <p class="text-sm text-muted-fg">Month view with multi-day events, colour coding, "+n more", keyboard navigation. Events come from <code class="vx-kbd">data-events</code> or <code class="vx-kbd">el.__vxCal.setEvents()</code>.</p>
+  <div id="evcal" data-vx-calendar data-date="2026-12-01" data-events='[
+    {"date":"2026-12-03","title":"Mid-year exams","end":"2026-12-07","color":"danger"},
+    {"date":"2026-12-09","title":"Parent meeting","color":"info"},
+    {"date":"2026-12-09","title":"Fee deadline","color":"warning"},
+    {"date":"2026-12-09","title":"Staff lunch","color":"success"},
+    {"date":"2026-12-09","title":"Sports day","color":"accent"},
+    {"date":"2026-12-14","title":"Holiday camp","end":"2026-12-18","color":"success"},
+    {"date":"2026-12-24","title":"Prize giving","color":"primary"},
+    {"date":"2026-12-25","title":"Christmas","color":"danger"}]'></div>
+  <p class="text-sm">Clicked: <output id="cal-out" class="font-mono text-primary">nothing yet</output></p>
+</section>
+
+<!-- ============ GANTT ============ -->
+<section id="gantt" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Gantt chart</h2>
+  <p class="text-sm text-muted-fg">Drag a bar to move it, drag its right edge to change the length. Keyboard: focus a bar and press <span class="vx-kbd">←</span> <span class="vx-kbd">→</span> to move, <span class="vx-kbd">Shift</span>+arrow to resize.</p>
+  <div id="gantt1" data-vx-gantt data-title="Project" data-tasks='[
+    {"name":"Research","start":"2026-12-01","end":"2026-12-05","progress":100,"color":"success"},
+    {"name":"UI design","start":"2026-12-04","end":"2026-12-12","progress":75,"color":"accent"},
+    {"name":"Core engine","start":"2026-12-08","end":"2026-12-20","progress":50,"color":"primary"},
+    {"name":"Pro components","start":"2026-12-14","end":"2026-12-26","progress":20,"color":"info"},
+    {"name":"Testing","start":"2026-12-22","end":"2027-01-02","progress":0,"color":"warning"},
+    {"name":"Launch","start":"2027-01-04","end":"2027-01-06","color":"danger"}]'></div>
+  <p class="text-sm">Last change: <output id="g-out" class="font-mono">none</output></p>
+</section>
+
+<!-- ============ MENUS ============ -->
+<section id="menus" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Context menu &amp; command palette</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <div class="vx-card grid place-items-center min-h-40 text-center p-6 border-dashed" data-vx-contextmenu="#ctx" tabindex="0">
+        <div><p class="font-semibold">Right-click here</p><p class="text-sm text-muted-fg">or long-press on touch, or focus and press Shift+F10</p></div>
+      </div>
+      <div class="vx-menu" id="ctx" role="menu" hidden>
+        <button role="menuitem" data-action="copy">Copy link</button>
+        <button role="menuitem" data-action="rename">Rename…</button>
+        <button role="menuitem" data-action="share" disabled>Share (disabled)</button>
+        <hr>
+        <button role="menuitem" data-action="delete" class="is-danger">Delete</button>
+      </div>
+      <p class="text-sm mt-2">Chosen: <output id="ctx-out" class="font-mono text-primary">nothing</output></p>
+    </div>
+    <div class="vx-card p-6 space-y-3">
+      <p class="font-semibold">Command palette</p>
+      <p class="text-sm text-muted-fg">Press <span class="vx-kbd">Ctrl</span> + <span class="vx-kbd">K</span> (or <span class="vx-kbd">⌘ K</span>) anywhere on this page. Fuzzy search, arrow keys, Enter.</p>
+      <button class="vx-btn vx-btn-outline" data-vx-command-open="#cmd">Open palette</button>
+      <p class="text-sm">Ran: <output id="cmd-out" class="font-mono text-primary">nothing</output></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILES ============ -->
+<section id="files" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">File manager</h2>
+  <p class="text-sm text-muted-fg">Browse folders, breadcrumbs, search, list/grid view, multi-select (Ctrl/Shift), rename (F2), delete, new folder, drag files in from your desktop. It raises events so your server can do the real work.</p>
+  <div id="fm1" data-vx-filemanager data-files='[
+    {"name":"Lesson plans","type":"folder","modified":"2026-12-01","children":[
+      {"name":"Week 1.pdf","type":"file","size":482000,"modified":"2026-11-28"},
+      {"name":"Week 2.pdf","type":"file","size":512300,"modified":"2026-12-04"},
+      {"name":"Drafts","type":"folder","children":[{"name":"idea.txt","type":"file","size":1200,"modified":"2026-12-06"}]}]},
+    {"name":"Photos","type":"folder","modified":"2026-11-20","children":[
+      {"name":"sports-day.jpg","type":"file","size":2480000,"modified":"2026-11-19"},
+      {"name":"graduation.png","type":"file","size":3120000,"modified":"2026-11-25"}]},
+    {"name":"Fee structure.xlsx","type":"file","size":34000,"modified":"2026-10-12"},
+    {"name":"Handbook.docx","type":"file","size":220400,"modified":"2026-09-01"},
+    {"name":"logo.svg","type":"file","size":4100,"modified":"2026-08-15"}]'></div>
+  <p class="text-sm">Event: <output id="fm-out" class="font-mono text-primary">none</output></p>
+</section>
+
+<!-- ============ EDITOR ============ -->
+<section id="editor" class="space-y-4 scroll-mt-20">
+  <h2 class="text-2xl font-bold">Rich text editor</h2>
+  <p class="text-sm text-muted-fg">Bold, italic, headings, lists, quote, code, links. Pasted content is cleaned to a safe allow-list. The hidden textarea always holds clean HTML, so it works in normal forms. (Always sanitise on the server too.)</p>
+  <form onsubmit="return false" class="space-y-3">
+    <div data-vx-editor id="ed1" data-placeholder="Write a school announcement…"><textarea name="announcement">&lt;h2&gt;Welcome back!&lt;/h2&gt;&lt;p&gt;Classes resume on &lt;strong&gt;4 January&lt;/strong&gt;. Please read the &lt;a href="https://example.com"&gt;handbook&lt;/a&gt;.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Bring your books&lt;/li&gt;&lt;li&gt;Wear your uniform&lt;/li&gt;&lt;/ul&gt;</textarea></div>
+    <details class="vx-accordion-item rounded-lg border"><summary class="px-4 py-2 text-sm">Clean HTML output</summary><pre id="ed-out" class="vx-code m-3 text-xs"></pre></details>
+  </form>
+</section>
+
+</main>
+
+<footer class="border-t py-10 text-center text-sm text-muted-fg">vx-css pro · every component works from HTML attributes</footer>
+
+<!-- command palette -->
+<dialog class="vx-command" id="cmd" data-vx-command aria-label="Command palette">
+  <input class="vx-command-input" placeholder="Type a command or search…" aria-label="Command">
+  <div class="vx-command-list">
+    <div class="vx-command-group">Go to</div>
+    <a class="vx-command-item" href="#dates" data-keywords="calendar picker">Date picker <kbd>G D</kbd></a>
+    <a class="vx-command-item" href="#table" data-keywords="grid sort spreadsheet">Data table <kbd>G T</kbd></a>
+    <a class="vx-command-item" href="#kanban" data-keywords="board drag drop trello">Kanban board <kbd>G K</kbd></a>
+    <a class="vx-command-item" href="#gantt" data-keywords="timeline project schedule">Gantt chart <kbd>G G</kbd></a>
+    <a class="vx-command-item" href="#files" data-keywords="folder upload explorer">File manager <kbd>G F</kbd></a>
+    <div class="vx-command-group">Actions</div>
+    <button class="vx-command-item" data-keywords="dark light theme" data-vx-dark-toggle>Toggle dark mode</button>
+    <button class="vx-command-item" data-keywords="theme ocean" data-vx-theme="ocean">Switch theme: Ocean</button>
+    <button class="vx-command-item" data-keywords="theme sunset" data-vx-theme="sunset">Switch theme: Sunset</button>
+    <button class="vx-command-item" data-keywords="theme reset" data-vx-theme="">Switch theme: Default</button>
+    <button class="vx-command-item" data-keywords="notification message" data-vx-toast="Command ran!" data-vx-toast-type="success">Show a toast</button>
+    <a class="vx-command-item" href="index.html" data-keywords="home main examples">Back to the main example</a>
+  </div>
+  <p class="vx-command-empty" hidden>No results</p>
+</dialog>
+
+<script>
+  // Everything below is only to show the events. The components work without any of it.
+  var $ = function (s) { return document.querySelector(s); };
+  document.addEventListener('vx:change', function (e) {
+    var t = e.target;
+    if (t.id === 'd1' || t.id === 'd2' || t.id === 'd3') $('#d-out').textContent = t.id + ' → ' + t.value;
+    if (t.id === 'ed1') $('#ed-out').textContent = e.detail.html;
+  });
+  document.addEventListener('vx:select', function (e) { $('#t-out').textContent = e.detail.rows.length + ' selected'; });
+  document.addEventListener('vx:sort', function (e) {
+    if (e.target.closest && e.target.closest('.vx-kanban')) $('#k-out').textContent = '"' + e.detail.item.querySelector('h4').textContent + '" → column ' + (Array.prototype.indexOf.call(document.querySelectorAll('.vx-kanban-list'), e.detail.to) + 1) + ', position ' + (e.detail.index + 1);
+  });
+  document.addEventListener('vx:daypick', function (e) { $('#cal-out').textContent = e.detail.date + ' (' + e.detail.events.length + ' events)'; });
+  document.addEventListener('vx:eventclick', function (e) { $('#cal-out').textContent = 'event: ' + e.detail.event.title; });
+  document.addEventListener('vx:gantt-change', function (e) { $('#g-out').textContent = e.detail.task.name + ': ' + e.detail.task.start + ' → ' + e.detail.task.end; });
+  document.addEventListener('vx:menu', function (e) { if (e.target.id === 'ctx') $('#ctx-out').textContent = e.detail.action; });
+  document.addEventListener('vx:command', function (e) { $('#cmd-out').textContent = e.detail.item.textContent.trim().replace(/\s+/g, ' '); });
+  ['open', 'rename', 'delete', 'newfolder', 'upload'].forEach(function (n) { document.addEventListener('vx:fm-' + n, function (e) { $('#fm-out').textContent = 'vx:fm-' + n + (e.detail.item ? ' → ' + e.detail.item.name : ''); }); });
+  window.addEventListener('DOMContentLoaded', function () { var ta = document.querySelector('#ed1 textarea'); setTimeout(function () { $('#ed-out').textContent = ta.value; }, 50); });
+</script>
+</body>
+</html>

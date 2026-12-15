@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css drag and drop</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+</head>
+<body class="min-h-screen">
+<header class="vx-navbar">
+  <a class="vx-brand" href="index.html">vx-css</a>
+  <nav class="vx-nav"><a class="vx-nav-link" href="index.html">Core</a><a class="vx-nav-link" href="pro.html">Pro components</a><a class="vx-nav-link" href="editor.html">Full editor</a><a class="vx-nav-link" href="dnd.html" aria-current="page">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="blocks.html">Page blocks</a><a class="vx-nav-link" href="admin.html">Admin kit</a></nav>
+</header>
+<main class="vx-container py-8 space-y-12">
+  <section class="space-y-3">
+    <h1 class="text-3xl font-bold">Drag and drop</h1>
+    <p class="text-muted-fg">Add <code>data-vx-draggable</code> to anything and <code>data-vx-drop</code> to anywhere it can land. No JavaScript to write: mouse, touch (press and hold) and keyboard (Space, arrows, Enter) all work, and every drop fires an event you can listen to. Sorting lists and the kanban board are separate (<code>data-vx-sortable</code>, see Pro components).</p>
+  </section>
+
+  <section id="zones" class="space-y-4 scroll-mt-20">
+    <h2 class="text-2xl font-semibold">1. Zones that accept, refuse and remove</h2>
+    <p class="text-muted-fg">Chips have a group. Each zone says which groups it accepts. The "Max 2" zone refuses a third chip. Drop on the bin to remove. The "Copy" zone makes a copy and leaves the original.</p>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div class="vx-card p-4 space-y-3">
+        <h3 class="font-semibold">Tray</h3>
+        <div data-vx-drop data-accept="fruit veg" id="tray" class="flex flex-wrap gap-2 min-h-24 rounded-lg p-2 bg-surface-2" aria-label="Tray">
+          <span data-vx-draggable data-drag-group="fruit" data-drag-data='{"name":"Apple"}' class="vx-badge vx-badge-primary px-3 py-1.5 text-sm">🍎 Apple</span>
+          <span data-vx-draggable data-drag-group="fruit" data-drag-data='{"name":"Mango"}' class="vx-badge vx-badge-primary px-3 py-1.5 text-sm">🥭 Mango</span>
+          <span data-vx-draggable data-drag-group="veg" data-drag-data='{"name":"Carrot"}' class="vx-badge vx-badge-success px-3 py-1.5 text-sm">🥕 Carrot</span>
+          <span data-vx-draggable data-drag-group="veg" data-drag-data='{"name":"Corn"}' class="vx-badge vx-badge-success px-3 py-1.5 text-sm">🌽 Corn</span>
+          <span data-vx-draggable data-drag-group="fruit" data-drag-data='{"name":"Grapes"}' class="vx-badge vx-badge-primary px-3 py-1.5 text-sm">🍇 Grapes</span>
+        </div>
+      </div>
+      <div class="vx-card p-4 space-y-3">
+        <h3 class="font-semibold">Fruit only <span class="text-xs text-muted-fg">(max 2)</span></h3>
+        <div data-vx-drop data-accept="fruit" data-max="2" class="flex flex-wrap gap-2 min-h-24 rounded-lg p-2 bg-surface-2" aria-label="Fruit basket, holds two"></div>
+      </div>
+      <div class="vx-card p-4 space-y-3">
+        <h3 class="font-semibold">Copy <span class="text-xs text-muted-fg">(original stays)</span></h3>
+        <div data-vx-drop data-accept="fruit veg" data-drop-mode="copy" class="flex flex-wrap gap-2 min-h-24 rounded-lg p-2 bg-surface-2" aria-label="Copy zone"></div>
+      </div>
+      <div class="vx-card p-4 space-y-3">
+        <h3 class="font-semibold">Bin</h3>
+        <div data-vx-drop data-accept="fruit veg" data-drop-mode="remove" class="grid place-items-center min-h-24 rounded-lg p-2 bg-surface-2 text-3xl" aria-label="Bin: drop to delete">🗑️</div>
+      </div>
+    </div>
+    <div class="vx-card p-4 space-y-3">
+      <h3 class="font-semibold">Swap slots <span class="text-xs text-muted-fg">(dropping on an occupied slot swaps the two)</span></h3>
+      <div class="grid grid-cols-3 gap-3 max-w-md">
+        <div data-vx-drop data-accept="seat" data-drop-mode="swap" class="grid place-items-center h-20 rounded-lg bg-surface-2" aria-label="Seat 1"><span data-vx-draggable data-drag-group="seat" class="vx-avatar bg-primary text-white w-12 h-12 grid place-items-center rounded-full font-semibold">A</span></div>
+        <div data-vx-drop data-accept="seat" data-drop-mode="swap" class="grid place-items-center h-20 rounded-lg bg-surface-2" aria-label="Seat 2"><span data-vx-draggable data-drag-group="seat" class="vx-avatar bg-accent text-white w-12 h-12 grid place-items-center rounded-full font-semibold">B</span></div>
+        <div data-vx-drop data-accept="seat" data-drop-mode="swap" class="grid place-items-center h-20 rounded-lg bg-surface-2" aria-label="Seat 3"></div>
+      </div>
+    </div>
+    <pre id="log" class="vx-card p-3 text-xs h-32 overflow-auto bg-surface-2" aria-live="polite">Event log…</pre>
+  </section>
+
+  <section id="canvas" class="space-y-4 scroll-mt-20">
+    <h2 class="text-2xl font-semibold">2. Free canvas and movable items</h2>
+    <p class="text-muted-fg">Drop on the canvas and the item lands exactly where you let go (<code>data-drop-mode="free"</code>). The grey cards below are <code>data-drag-free</code>: they just move, kept inside their parent. Arrow keys nudge a focused one (Shift for bigger steps).</p>
+    <div class="grid gap-4 lg:grid-cols-[14rem_1fr]">
+      <div class="vx-card p-3 space-y-2">
+        <p class="text-xs font-semibold uppercase text-muted-fg">Stickers</p>
+        <div class="flex flex-wrap gap-2 rounded-lg p-2 bg-surface-2">
+          <span data-vx-draggable data-drag-group="sticker" data-drag-clone class="text-3xl cursor-grab select-none">⭐</span>
+          <span data-vx-draggable data-drag-group="sticker" data-drag-clone class="text-3xl cursor-grab select-none">🚀</span>
+          <span data-vx-draggable data-drag-group="sticker" data-drag-clone class="text-3xl cursor-grab select-none">💡</span>
+          <span data-vx-draggable data-drag-group="sticker" data-drag-clone class="text-3xl cursor-grab select-none">🎯</span>
+        </div>
+        <p class="text-xs text-muted-fg">Drag onto the canvas. Drag a placed one to move it, or onto the bin to remove it.</p>
+        <div data-vx-drop data-accept="sticker" data-drop-mode="remove" class="grid place-items-center h-14 rounded-lg bg-surface-2 text-2xl" aria-label="Remove sticker">🗑️</div>
+      </div>
+      <div data-vx-drop data-accept="sticker" data-drop-mode="free" class="vx-card relative h-72 overflow-hidden bg-gradient-to-br from-surface-2 to-surface" aria-label="Canvas"></div>
+    </div>
+    <div class="relative h-40 rounded-xl border border-dashed border-border bg-surface-2 overflow-hidden" id="bounds">
+      <div data-vx-draggable data-drag-free class="vx-card absolute left-4 top-4 p-3 w-40 text-sm">Move me <span class="text-muted-fg">(stays inside)</span></div>
+      <div data-vx-draggable data-drag-free class="vx-card absolute left-1/2 top-10 p-3 w-40 text-sm">Me too</div>
+    </div>
+  </section>
+
+  <section id="files" class="space-y-4 scroll-mt-20">
+    <h2 class="text-2xl font-semibold">3. File drop zone</h2>
+    <p class="text-muted-fg">Images only, 2 MB each, up to 4 files. Click, drop or paste a screenshot. The files also sit in a real <code>&lt;input type=file name="photos[]"&gt;</code>, so a normal form submit sends them. Add <code>data-upload-url</code> to upload each file with a progress bar.</p>
+    <form class="space-y-3" onsubmit="event.preventDefault();var n=this.querySelector('input[type=file]').files.length;document.getElementById('formres').textContent=n+' file(s) would be submitted';">
+      <div data-vx-dropfiles data-accept="image/*" data-max-size="2" data-max-files="4" data-preview data-paste data-name="photos[]">
+        <strong class="text-fg">Drop images here</strong><span>or click to browse, or paste a screenshot</span>
+      </div>
+      <div class="flex items-center gap-3"><button class="vx-btn vx-btn-primary">Submit</button><span id="formres" class="text-sm text-muted-fg"></span></div>
+    </form>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class="text-2xl font-semibold">4. Inside the rich text editor</h2>
+    <p class="text-muted-fg">Hover any paragraph, heading, list, table or image in <a class="text-primary underline" href="editor.html">the full editor</a> to get a ⋮⋮ handle on its left. Drag it to reorder blocks, or press Alt+Shift+Up / Down to move the block you are in.</p>
+  </section>
+</main>
+<script>
+  (function () {
+    var log = document.getElementById('log');
+    function w(m) { log.textContent = (m + '\n' + log.textContent).slice(0, 1500); }
+    ['vx:dragstart', 'vx:drop', 'vx:dropreject', 'vx:move', 'vx:files', 'vx:filesremove'].forEach(function (n) {
+      document.addEventListener(n, function (e) {
+        var d = e.detail || {}, name = d.data && d.data.name ? d.data.name : (d.item && d.item.textContent ? d.item.textContent.trim().slice(0, 12) : '');
+        if (n === 'vx:drop') w('drop (' + d.mode + '): ' + name + ' → ' + (d.zone.getAttribute('aria-label') || 'zone') + ' @' + d.index);
+        else if (n === 'vx:dropreject') w('refused: ' + name + ' (' + d.reason + ')');
+        else if (n === 'vx:files') w('files: ' + d.files.length + ' kept, ' + d.rejected.length + ' refused');
+        else if (n === 'vx:move') w('moved to ' + Math.round(d.x) + ', ' + Math.round(d.y));
+        else if (n === 'vx:dragstart') w('picked up ' + name);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

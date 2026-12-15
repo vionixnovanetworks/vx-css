@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css - runtime playground</title>
+<!-- No build step: the runtime reads the classes on the page and writes the CSS in the browser.
+     data-export adds an "Export CSS" button that downloads exactly the CSS this page needs. -->
+<script src="../dist/vx.runtime.js" data-export></script>
+<script src="../dist/vx.ui.js" defer></script>
+</head>
+<body class="min-h-screen p-8">
+<div class="mx-auto max-w-3xl space-y-6">
+  <h1 class="text-4xl font-extrabold tracking-tight">Runtime playground</h1>
+  <p class="text-muted-fg">Type classes below. The preview updates instantly, because the runtime watches the DOM.</p>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="vx-field">
+      <label class="vx-label" for="cls">Classes for the box</label>
+      <textarea id="cls" class="vx-textarea h-32 font-mono" spellcheck="false">bg-gradient-to-br from-primary to-accent text-white p-8 rounded-3xl shadow-xl rotate-2 hover:rotate-0 transition</textarea>
+      <span class="vx-hint">Try <code>w-[300px]</code>, <code>blur-sm</code>, <code>animate-bounce</code>, <code>bg-[#0f0]</code></span>
+    </div>
+    <div class="grid place-items-center rounded-2xl border bg-surface-2 p-6 min-h-48">
+      <div id="box">Hello vx-css</div>
+    </div>
+  </div>
+  <button class="vx-btn" data-vx-dark-toggle>Toggle dark</button>
+</div>
+<script>
+  var t = document.getElementById('cls'), b = document.getElementById('box');
+  function apply(){ b.className = t.value.trim(); }
+  t.addEventListener('input', apply); apply();
+</script>
+</body>
+</html>

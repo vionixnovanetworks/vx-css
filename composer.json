@@ -1,0 +1,43 @@
+{
+  "name": "vionix/vx-css",
+  "description": "vx-css: utility-first CSS framework with a PHP engine (no Node, no build step needed) and a matching JS runtime.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.0",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Vx\\": "src/"
+    }
+  },
+  "bin": [
+    "bin/vx"
+  ],
+  "scripts": {
+    "test": "php tests/run.php && node tests/run.js && php tests/parity.php"
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Vx\\Laravel\\VxServiceProvider"
+      ]
+    }
+  },
+  "suggest": {
+    "codeigniter4/framework": "CodeIgniter 4 projects are set up automatically",
+    "laravel/framework": "Laravel projects are set up automatically"
+  },
+  "homepage": "https://github.com/vionix-nova-network/vx-css",
+  "support": {
+    "issues": "https://github.com/vionix-nova-network/vx-css/issues",
+    "source": "https://github.com/vionix-nova-network/vx-css"
+  },
+  "authors": [
+    {
+      "name": "Vionix Nova Network",
+      "homepage": "https://github.com/vionix-nova-network"
+    }
+  ]
+}

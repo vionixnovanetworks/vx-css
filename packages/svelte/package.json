@@ -1,0 +1,1 @@
+{ "name": "vx-css-svelte", "version": "0.4.0-beta.3", "description": "Svelte actions for vx-css", "type": "module", "main": "index.js", "svelte": "index.js", "license": "MIT" }

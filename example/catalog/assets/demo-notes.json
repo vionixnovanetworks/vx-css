@@ -1,0 +1,5 @@
+[
+  {"id":"n1","title":"Build finished","text":"vx.css was rebuilt in 2 seconds.","type":"success","time":"2026-12-11T09:00:00+08:00"},
+  {"id":"n2","title":"New comment","text":"Aisha replied to your post.","type":"info","time":"2026-12-10T18:30:00+08:00"},
+  {"id":"n3","title":"Storage almost full","text":"You have used 92% of your disk.","type":"warning","time":"2026-12-05T08:10:00+08:00"}
+]

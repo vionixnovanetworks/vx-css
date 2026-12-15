@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css 3D</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+<style>main .grid>*{min-width:0}main pre{overflow:auto;max-width:100%}</style>
+</head>
+<body class="min-h-screen">
+<header class="vx-navbar">
+  <a class="vx-brand" href="index.html">vx-css</a>
+  <nav class="vx-nav"><a class="vx-nav-link" href="index.html">Core</a><a class="vx-nav-link" href="pro.html">Pro components</a><a class="vx-nav-link" href="editor.html">Full editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html" aria-current="page">3D</a><a class="vx-nav-link" href="components.html">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="blocks.html">Page blocks</a><a class="vx-nav-link" href="admin.html">Admin kit</a></nav>
+</header>
+<main class="vx-container py-8 space-y-14">
+  <section class="space-y-2">
+    <h1 class="text-3xl font-bold">3D, with no JavaScript to write</h1>
+    <p class="text-muted-fg">Two layers: a CSS 3D layer (tilt, flip, cube, ring carousel, layers, orbit, scroll-driven transforms) and a small built-in WebGL viewer for <code>.glb</code> / <code>.gltf</code> models and simple scenes. Everything is declared with classes and <code>data-*</code> attributes. 3D loads only when scrolled into view, pauses off-screen, respects reduced motion and falls back to a poster or your own content.</p>
+    <p class="text-sm text-muted-fg">Honest limits: this is a compact engine, not Three.js. It renders static glTF models with base-colour textures. No skeleton animation, morph targets or Draco/Meshopt compressed files, and shadows are a soft ground shadow only.</p>
+  </section>
+
+  <section class="space-y-3" id="model">
+    <h2 class="text-2xl font-semibold">1. Model viewer <code class="text-base">&lt;div data-vx-model src="chair.glb" data-controls&gt;</code></h2>
+    <div class="grid lg:grid-cols-2 gap-6 items-center">
+      <div id="chair" data-vx-model src="assets/chair.glb" data-controls data-auto-rotate="14" data-env="studio" data-alt="A wooden chair with a purple cushion on a checkered floor" class="rounded-3xl" style="height:26rem;background:radial-gradient(circle at 70% 20%,#6d5dfc33,transparent 60%),var(--vx-color-surface-2,#eef)">
+        <button class="vx-btn vx-btn-sm" data-hotspot="0.05 0.25 0.35" aria-label="Cushion: removable cover">1</button>
+        <button class="vx-btn vx-btn-sm" data-hotspot="-0.2 0.9 -0.45" aria-label="Backrest: solid oak">2</button>
+        <p data-fallback class="p-6 text-muted-fg">3D preview unavailable. A wooden chair with a purple cushion.</p>
+      </div>
+      <div class="space-y-4">
+        <p>Drag to orbit, pinch or Ctrl+scroll to zoom, arrow keys to rotate, Home to reset, double-click to reset. Numbered buttons are hotspots pinned to the model.</p>
+        <div class="flex items-center gap-2" role="group" aria-label="Cushion colour">
+          <span class="text-sm">Frame colour</span>
+          <button class="vx-btn vx-btn-sm" data-model-color="#8b5a2b" data-model-material="Body" data-for="#chair" aria-pressed="false" style="background:#8b5a2b;color:#fff">Oak</button>
+          <button class="vx-btn vx-btn-sm" data-model-color="#1f2937" data-model-material="Body" data-for="#chair" aria-pressed="false" style="background:#1f2937;color:#fff">Black</button>
+          <button class="vx-btn vx-btn-sm" data-model-color="#ec4899" data-model-material="Body" data-for="#chair" aria-pressed="false" style="background:#ec4899;color:#fff">Pink</button>
+          <button class="vx-btn vx-btn-sm vx-btn-ghost" data-model-action="reset" data-for="#chair">Reset view</button>
+        </div>
+        <pre class="vx-code"><code>&lt;div id="chair" data-vx-model src="chair.glb"
+     data-controls data-auto-rotate="14"
+     data-poster="chair.jpg" data-alt="Wooden chair"&gt;
+  &lt;button data-hotspot="0 .25 .35"&gt;1&lt;/button&gt;
+&lt;/div&gt;
+&lt;button data-model-color="#ec4899" data-model-material="Body"
+        data-for="#chair"&gt;Pink&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-3" id="shapes">
+    <h2 class="text-2xl font-semibold">2. Built-in shapes and declarative scenes</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div data-vx-model data-shape="torus" data-color="#ec4899" data-metal="0.9" data-rough="0.25" data-controls data-auto-rotate data-alt="Shiny pink torus" class="rounded-2xl" style="height:16rem;background:#10142a"></div>
+      <div data-vx-model data-shape="sphere" data-color="#22c55e" data-metal="0.2" data-rough="0.15" data-controls data-env="sunset" data-alt="Glossy green sphere" class="rounded-2xl" style="height:16rem;background:#1b1230"></div>
+      <div data-vx-model data-shape="box" data-color="#6d5dfc" data-controls data-auto-rotate="30" data-shadow="off" data-alt="Purple cube" class="rounded-2xl" style="height:16rem;background:#e8ebff"></div>
+    </div>
+    <div data-vx-scene data-camera="30 -14" data-controls data-env="night" data-alt="Scene of a cube, a floating sphere, a cone and a see-through cylinder" class="rounded-3xl" style="height:22rem;background:#0b0f24">
+      <i data-3d="box" data-size="1 1 1" data-pos="-1.4 0 0" data-color="#6d5dfc" data-spin="y 40"></i>
+      <i data-3d="sphere" data-size="0.6" data-pos="0 0.1 0" data-color="#22c55e" data-metal="0.7" data-rough="0.2" data-float="0.15 1"></i>
+      <i data-3d="cone" data-size="0.5 1.2" data-pos="1.4 0 0" data-color="#f59e0b"></i>
+      <i data-3d="cylinder" data-size="0.3 1" data-pos="0 0 -1.6" data-color="#ef4444" data-opacity="0.6"></i>
+      <i data-light="point" data-pos="2 2 2" data-color="#ffd0a0" data-intensity="2"></i>
+    </div>
+    <pre class="vx-code"><code>&lt;div data-vx-scene data-camera="30 -14" data-controls data-env="night"&gt;
+  &lt;i data-3d="box" data-size="1 1 1" data-pos="-1.4 0 0" data-color="#6d5dfc" data-spin="y 40"&gt;&lt;/i&gt;
+  &lt;i data-3d="sphere" data-size="0.6" data-color="#22c55e" data-float="0.15 1"&gt;&lt;/i&gt;
+  &lt;i data-light="point" data-pos="2 2 2" data-intensity="2"&gt;&lt;/i&gt;
+&lt;/div&gt;</code></pre>
+    <p class="text-sm text-muted-fg">Change any <code>data-*</code> value at runtime and the scene updates by itself.</p>
+  </section>
+
+  <section class="space-y-3" id="css3d">
+    <h2 class="text-2xl font-semibold">3. CSS 3D components (no WebGL)</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="vx-3d-scene"><div data-vx-tilt data-tilt-glare data-tilt-max="14" class="vx-card p-6 vx-3d-preserve" style="min-height:11rem"><h3 class="font-semibold vx-3d-lift">Tilt + glare</h3><p class="text-sm text-muted-fg vx-3d-lift">Move your pointer over this card.</p></div></div>
+      <div class="vx-3d-flip vx-3d-flip-click" style="--vx-3d-h:11rem"><div class="vx-3d-flip-inner"><div class="vx-3d-front vx-card"><h3 class="font-semibold">Flip card</h3><p class="text-sm text-muted-fg">Click, or press Enter.</p></div><div class="vx-3d-back vx-card" style="background:var(--vx-color-primary);color:#fff"><h3 class="font-semibold">Back side</h3><p class="text-sm">Works with the keyboard too.</p></div></div></div>
+      <div class="vx-3d-scene grid place-items-center" style="height:11rem"><div data-vx-orbit data-orbit-yaw="25" data-orbit-pitch="-20" style="width:6rem;height:6rem"><div class="vx-3d-cube" style="--vx-3d-size:6rem"><div class="vx-3d-face grid place-items-center bg-primary text-white">1</div><div class="vx-3d-face grid place-items-center bg-accent text-white">2</div><div class="vx-3d-face grid place-items-center bg-primary text-white">3</div><div class="vx-3d-face grid place-items-center bg-accent text-white">4</div><div class="vx-3d-face grid place-items-center bg-primary text-white">5</div><div class="vx-3d-face grid place-items-center bg-accent text-white">6</div></div></div></div>
+    </div>
+    <h3 class="text-lg font-semibold">Ring carousel <code class="text-sm">data-vx-ring</code></h3>
+    <div data-vx-ring data-controls data-ring-gap="24" style="height:14rem" class="vx-3d-scene">
+      <div class="vx-card p-4" style="width:11rem;height:8rem"><b>Design</b><p class="text-sm">Tokens first.</p></div>
+      <div class="vx-card p-4" style="width:11rem;height:8rem"><b>Build</b><p class="text-sm">Classes only.</p></div>
+      <div class="vx-card p-4" style="width:11rem;height:8rem"><b>Ship</b><p class="text-sm">One CSS file.</p></div>
+      <div class="vx-card p-4" style="width:11rem;height:8rem"><b>Grow</b><p class="text-sm">Paid add-ons.</p></div>
+      <div class="vx-card p-4" style="width:11rem;height:8rem"><b>Repeat</b><p class="text-sm">New features.</p></div>
+    </div>
+  </section>
+
+  <section class="space-y-3" id="scroll">
+    <h2 class="text-2xl font-semibold">4. Scroll-driven 3D <code class="text-base">data-scroll-scrub</code></h2>
+    <p class="text-muted-fg">Scroll slowly past the block below. The card turns and fades in, and the model rotates and zooms with the scroll position. With reduced motion they simply show their final state.</p>
+    <div class="grid md:grid-cols-2 gap-6 items-center" style="min-height:70vh">
+      <div class="vx-3d-scene"><div class="vx-card p-8" data-scroll-scrub="rotateY:-70deg>0deg translateZ:-80px>0px opacity:0.1>1" data-scrub-range="enter"><h3 class="text-xl font-semibold">I turn into view</h3><p class="text-muted-fg">Progress is also exposed as the CSS variable <code>--vx-p</code>.</p></div></div>
+      <div data-vx-model data-shape="torus" data-color="#6d5dfc" data-scroll-scrub="rotY:0>360 zoom:0.8>1.5" data-alt="Torus rotating with scroll" class="rounded-2xl" style="height:18rem;background:#10142a"></div>
+    </div>
+  </section>
+
+  <section class="space-y-3" id="layers">
+    <h2 class="text-2xl font-semibold">5. Layers <code class="text-base">vx-3d-layers</code></h2>
+    <div class="vx-3d-scene grid place-items-center" style="height:16rem"><div class="vx-3d-layers"><div class="vx-3d-layers-stack"><div class="p-4 rounded-xl bg-primary text-white">Back</div><div class="p-4 rounded-xl bg-accent text-white">Middle</div><div class="p-4 rounded-xl bg-white text-black">Front</div></div></div></div>
+  </section>
+
+  <section class="space-y-3" id="editor">
+    <h2 class="text-2xl font-semibold">6. In the rich text editor</h2>
+    <p class="text-muted-fg">The full editor has a <b>3D model</b> block (toolbar button or <kbd>/</kbd> then "3D model"). It is saved as a safe <code>figure.vx-model</code>, checked by both the JavaScript and PHP sanitisers, and public pages mount the live viewer with <code>VXPro.models()</code>. Try it on the <a class="underline" href="editor.html">editor page</a>.</p>
+  </section>
+</main>
+</body>
+</html>

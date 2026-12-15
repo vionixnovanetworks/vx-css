@@ -1,0 +1,26 @@
+{
+  "colors": {
+    "bg": "#0b1020",
+    "surface": "#121933",
+    "surface-2": "#1a2344",
+    "fg": "#e5e7eb",
+    "muted": "#232d52",
+    "muted-fg": "#94a3b8",
+    "border": "#27325c",
+    "ring": "#676cf4",
+    "primary": "#8590ff",
+    "primary-fg": "#0b1020",
+    "secondary": "#48a1db",
+    "secondary-fg": "#0b1020",
+    "accent": "#ff64ab",
+    "accent-fg": "#0b1020",
+    "success": "#3bb360",
+    "success-fg": "#0b1020",
+    "warning": "#c39300",
+    "warning-fg": "#0b1020",
+    "danger": "#f3726c",
+    "danger-fg": "#0b1020",
+    "info": "#00a5e4",
+    "info-fg": "#0b1020"
+  }
+}

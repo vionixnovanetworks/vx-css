@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css rich text editor</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+<script>
+  // DEMO ONLY: a stand-in for your own AI provider. In production set data-ai-url="/your/endpoint"
+  // (it receives {action, prompt, language, text, html, scope, context} and returns {text} or {html}),
+  // or assign your own function to VXPro.editorAI. Nothing here calls a real model.
+  window.addEventListener('DOMContentLoaded', function () {
+    VXPro.editorAI = function (req) {
+      return new Promise(function (ok) {
+        setTimeout(function () {
+          var t = req.text.trim(), first = t.split(/(?<=[.!?])\s+/);
+          var out = {
+            shorten: first.slice(0, Math.max(1, Math.ceil(first.length / 2))).join(' '),
+            summarize: 'Summary: ' + first[0],
+            expand: t + ' (Add supporting detail here.)',
+            grammar: t.replace(/\s+/g, ' ').replace(/\bteh\b/g, 'the').replace(/\bdont\b/g, "don't"),
+            improve: t, simplify: t, formal: t.replace(/\bdon't\b/g, 'do not'), friendly: 'Hi! ' + t,
+            continue: t + '\n\n(The AI would continue the text here.)', translate: '[' + req.language + '] ' + t, custom: '[' + req.prompt + '] ' + t
+          };
+          ok({ text: out[req.action] || t });
+        }, 400);
+      });
+    };
+    var f = document.getElementById('demo-form'), o = document.getElementById('out');
+    f.addEventListener('submit', function (e) { e.preventDefault(); o.textContent = new FormData(f).get('body'); });
+    document.getElementById('ed-full').addEventListener('vx:change', function (e) { document.getElementById('md').textContent = document.getElementById('ed-full').__vxEditor.markdown(); });
+  });
+</script>
+</head>
+<body class="min-h-screen">
+<header class="vx-navbar">
+  <a class="vx-brand" href="index.html">vx-css</a>
+  <nav class="vx-nav"><a class="vx-nav-link" href="index.html">Core</a><a class="vx-nav-link" href="pro.html">Pro components</a><a class="vx-nav-link" href="editor.html" aria-current="page">Full editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="blocks.html">Page blocks</a><a class="vx-nav-link" href="admin.html">Admin kit</a></nav>
+</header>
+<main class="vx-container py-8 space-y-10">
+  <section class="space-y-3">
+    <h1 class="text-3xl font-bold">Rich text editor</h1>
+    <p class="text-muted-fg">Everything in CKEditor 5's feature list that can run in a browser, plus comments, version history, suggestion mode, an accessibility checker, readability stats, offline draft recovery, Markdown and .docx import, Word and print export, and a bring-your-own-model AI panel. Try typing <code>/</code>, <code>@</code>, <code>:smile</code>, <code># </code>, <code>- </code>, <code>**bold**</code> or paste from Word.</p>
+  </section>
+
+  <section id="full" class="space-y-3 scroll-mt-20">
+    <h2 class="text-2xl font-bold">Full editor</h2>
+    <form id="demo-form" class="space-y-3">
+      <div data-vx-editor data-ai id="ed-full" data-title="Document title" data-title-value="Quarterly update" data-autosave="vx-demo-full" data-goal="300" data-minimap data-user="Aisha"
+           data-mentions='[{"id":"1","name":"Aisha Rahman","role":"Designer"},{"id":"2","name":"Ben Tan","role":"Developer"},{"id":"3","name":"Chandra Devi","role":"PM"}]'
+           data-fields='{"first_name":"First name","company":"Company","order_id":"Order number"}' data-field-samples='{"first_name":"Aisha","company":"Vionix Nova Networks","order_id":"VX-1042"}'>
+        <textarea name="body">&lt;h1&gt;Quarterly update&lt;/h1&gt;&lt;p class="vx-lead"&gt;A short, readable summary of what shipped and what is next.&lt;/p&gt;&lt;h2&gt;Highlights&lt;/h2&gt;&lt;p&gt;We shipped the &lt;strong&gt;new editor&lt;/strong&gt; and fixed &lt;em&gt;a lot&lt;/em&gt; of small things. Hi &lt;span class="vx-merge" data-merge="first_name"&gt;{{first_name}}&lt;/span&gt;, see the &lt;a href="https://example.com"&gt;full notes&lt;/a&gt;.&lt;/p&gt;&lt;ul class="todo"&gt;&lt;li data-checked="true"&gt;Ship the editor&lt;/li&gt;&lt;li data-checked="false"&gt;Write the docs&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Numbers&lt;/h2&gt;&lt;figure class="vx-table"&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;Metric&lt;/th&gt;&lt;th&gt;Q3&lt;/th&gt;&lt;th&gt;Q4&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Sign-ups&lt;/td&gt;&lt;td&gt;1,200&lt;/td&gt;&lt;td&gt;1,840&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</textarea>
+      </div>
+      <button class="vx-btn vx-btn-primary" type="submit">Save (show submitted HTML)</button>
+    </form>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div><h3 class="font-semibold mb-1">Submitted HTML (sanitised)</h3><pre id="out" class="vx-card p-3 text-xs overflow-auto" style="max-height:14rem"></pre></div>
+      <div><h3 class="font-semibold mb-1">Live Markdown</h3><pre id="md" class="vx-card p-3 text-xs overflow-auto" style="max-height:14rem"></pre></div>
+    </div>
+  </section>
+
+  <section id="basic" class="space-y-3 scroll-mt-20">
+    <h2 class="text-2xl font-bold">Basic preset</h2>
+    <p class="text-muted-fg">Add <code>data-preset="basic"</code> (formatting, lists, links only) or <code>"standard"</code> (adds tables, images, media, find, source, fullscreen) for a lighter toolbar.</p>
+    <div data-vx-editor data-preset="basic" id="ed-basic" data-placeholder="A comment box…"><textarea name="note"></textarea></div>
+    <div data-vx-editor data-preset="standard" id="ed-std"><textarea name="note2">&lt;p&gt;Standard preset: tables, images, embeds, find and replace.&lt;/p&gt;</textarea></div>
+  </section>
+</main>
+</body>
+</html>

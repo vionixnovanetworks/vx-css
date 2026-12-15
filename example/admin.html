@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css admin kit</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+<style>main .grid>*{min-width:0}main pre{overflow:auto;max-width:100%}</style>
+</head>
+<body class="min-h-screen">
+<body>
+<div class="vx-admin" id="app">
+  <aside class="vx-admin-side" aria-label="Sidebar">
+    <div class="vx-admin-brand"><i></i><span class="vx-admin-label">Admin kit</span></div>
+    <nav class="vx-admin-nav" aria-label="Main">
+      <div class="vx-admin-group">Main</div>
+      <a class="vx-admin-link is-active" href="admin.html" aria-current="page"><span class="vx-admin-ico">&#9638;</span><span class="vx-admin-label">Dashboard</span></a>
+      <a class="vx-admin-link" href="#users"><span class="vx-admin-ico">&#9786;</span><span class="vx-admin-label">Users</span><span class="vx-badge vx-badge-accent vx-admin-badge">3</span></a>
+      <a class="vx-admin-link" href="#reports"><span class="vx-admin-ico">&#9636;</span><span class="vx-admin-label">Reports</span></a>
+      <div class="vx-admin-group">Examples</div>
+      <a class="vx-admin-link" href="index.html"><span class="vx-admin-ico">&#9776;</span><span class="vx-admin-label">Core</span></a>
+      <a class="vx-admin-link" href="blocks.html"><span class="vx-admin-ico">&#9707;</span><span class="vx-admin-label">Page blocks</span></a>
+    </nav>
+  </aside>
+  <header class="vx-admin-top">
+    <button class="vx-btn" type="button" data-vx-sidebar-toggle aria-label="Toggle sidebar" aria-expanded="true">&#9776;</button>
+    <input class="vx-input" style="max-width:20rem" type="search" name="q" placeholder="Search users" aria-label="Search users" data-get="api.php?r=users" data-trigger="input:250" data-target="#user-rows" data-quiet>
+    <span class="vx-spacer"></span>
+    <span class="text-sm text-muted-fg">Server time <b id="clock" data-get="api.php?r=clock" data-trigger="every:5s" data-quiet>--:--:--</b></span>
+    <button class="vx-btn" type="button" data-vx-dark-toggle aria-label="Toggle dark mode">&#9788;</button>
+  </header>
+  <main class="vx-admin-main">
+    <div class="vx-admin-title"><div><h1>Dashboard</h1><p class="text-muted-fg">Everything below is attributes. Data loads through <code>data-get</code>.</p></div><button class="vx-btn vx-btn-primary" type="button" data-vx-drawer-open="#add-user">Add user</button></div>
+    <div class="vx-grid-stats">
+      <div class="vx-stat"><span class="vx-stat-label">Revenue</span><span class="vx-stat-value" data-vx-counter="48200" data-prefix="RM ">0</span><span class="vx-stat-delta is-up">+12.4%</span></div>
+      <div class="vx-stat"><span class="vx-stat-label">Active users</span><span class="vx-stat-value" data-vx-counter="3821">0</span><span class="vx-stat-delta is-up">+4.1%</span></div>
+      <div class="vx-stat"><span class="vx-stat-label">Churn</span><span class="vx-stat-value" data-vx-counter="2.4" data-decimals="1" data-suffix="%">0</span><span class="vx-stat-delta is-down">-0.3%</span></div>
+      <div class="vx-stat"><span class="vx-stat-label">Visitors</span><span class="vx-stat-value"><span data-vx-chart="spark" data-values="[4,6,5,9,7,11,14,12]"></span></span><span class="vx-stat-delta is-up">trending</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mt-4" id="reports">
+      <div class="vx-card p-4 md:col-span-2"><h2 class="font-semibold mb-2">Revenue</h2><div data-vx-chart="area" data-prefix="RM " data-labels='["Jan","Feb","Mar","Apr","May","Jun"]' data-series='[{"name":"2026","values":[12000,15500,14200,19800,23100,26400]}]'></div></div>
+      <div class="vx-card p-4"><h2 class="font-semibold mb-2">Traffic</h2><div data-vx-chart="donut" data-labels='["Direct","Search","Social"]' data-values='[45,35,20]'></div></div>
+    </div>
+    <section class="vx-card mt-4" id="users"><div class="p-4 flex items-center justify-between"><h2 class="font-semibold">Users</h2><button class="vx-btn vx-btn-sm" data-get="api.php?r=slow" data-target="#slow-out" data-indicator="this">Slow request</button></div>
+      <div class="vx-table-wrap"><table class="vx-table vx-table-hover"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody id="user-rows" data-get="api.php?r=users" data-trigger="load"><tr><td colspan="4"><div class="vx-skeleton vx-skeleton-text"></div></td></tr></tbody></table></div>
+      <p class="p-3 text-sm text-muted-fg" id="slow-out">Needs the demo server: run <code>php -S localhost:8000</code> in the vx folder and open <code>/example/admin.html</code>.</p></section>
+  </main>
+</div>
+<dialog id="add-user" class="vx-drawer" data-side="right" style="width:min(26rem,100vw)">
+  <form class="p-6 grid gap-4" data-vx-validate novalidate data-post="api.php?r=users" data-reset data-close id="add-form">
+    <h2 class="text-lg font-semibold">Add user</h2>
+    <div class="vx-field"><label class="vx-label" for="nu-name">Name</label><input class="vx-input" id="nu-name" name="name" required></div>
+    <div class="vx-field"><label class="vx-label" for="nu-email">Email</label><input class="vx-input" id="nu-email" name="email" type="email" required></div>
+    <div class="vx-field"><label class="vx-label" for="nu-role">Role</label><select class="vx-select" id="nu-role" name="role"><option>Viewer</option><option>Editor</option><option>Admin</option></select></div>
+    <div class="flex gap-2"><button class="vx-btn vx-btn-primary" type="submit">Save</button><button class="vx-btn" type="button" data-vx-drawer-close>Cancel</button></div>
+  </form>
+</dialog>
+</body></html>

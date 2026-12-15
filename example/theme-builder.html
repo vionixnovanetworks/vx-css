@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vx theme builder</title>
+<link rel="stylesheet" href="../dist/vx.css"><link rel="stylesheet" href="../css/pro.css"><link rel="stylesheet" href="../css/vx-page-transitions.css"></head>
+<body class="bg-bg text-fg"><main class="max-w-5xl mx-auto p-6 grid gap-6 md:grid-cols-2">
+<section class="vx-card p-6 grid gap-4" aria-labelledby="tb-h"><h1 id="tb-h" class="text-2xl font-bold">Theme builder</h1>
+<div class="grid gap-3" id="tb-fields"></div>
+<div class="flex gap-2"><button class="vx-btn vx-btn-primary" id="tb-copy" type="button">Copy config JSON</button><button class="vx-btn" id="tb-reset" type="button">Reset</button></div>
+<label class="grid gap-1" for="tb-out"><span class="text-sm text-muted-fg">Paste into theme.colors in vx.config.json</span><textarea id="tb-out" class="vx-input font-mono text-sm" rows="9" readonly></textarea></label></section>
+<section class="vx-card p-6 grid gap-4 content-start" aria-label="Live preview"><h2 class="text-xl font-bold">Preview</h2>
+<div class="flex flex-wrap gap-2"><button class="vx-btn vx-btn-primary" type="button">Primary</button><button class="vx-btn vx-btn-secondary" type="button">Secondary</button><button class="vx-btn vx-btn-accent" type="button">Accent</button></div>
+<div class="flex flex-wrap gap-2"><span class="vx-badge vx-badge-primary">Badge</span><span class="vx-badge vx-badge-accent">Accent</span></div>
+<label class="grid gap-1" for="tb-in"><span class="text-sm">Sample input</span><input id="tb-in" class="vx-input" value="Hello"></label>
+<p id="tb-contrast" class="text-sm" role="status"></p></section></main>
+<script>
+(function(){
+var KEYS=[['primary','#4f46e5'],['primary-fg','#ffffff'],['secondary','#0369a1'],['accent','#db2777'],['bg','#f8fafc'],['fg','#0f172a']],cur={},box=document.getElementById('tb-fields');
+function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function apply(){KEYS.forEach(function(k){document.documentElement.style.setProperty('--vx-color-'+k[0],cur[k[0]])});
+ document.getElementById('tb-out').value=JSON.stringify(cur,null,2);
+ var r=cr(cur.primary,cur['primary-fg']);document.getElementById('tb-contrast').textContent='Primary button text contrast '+r.toFixed(2)+':1 - '+(r>=4.5?'passes AA':'fails AA (needs 4.5:1)')}
+KEYS.forEach(function(k){cur[k[0]]=k[1];var l=document.createElement('label');l.className='flex items-center justify-between gap-3';l.innerHTML='<span class="text-sm font-medium"></span><input type="color" aria-label="">';
+ l.firstChild.textContent=k[0];var i=l.lastChild;i.value=k[1];i.setAttribute('aria-label',k[0]+' colour');i.addEventListener('input',function(){cur[k[0]]=i.value;apply()});box.appendChild(l)});
+document.getElementById('tb-reset').onclick=function(){KEYS.forEach(function(k,n){cur[k[0]]=k[1];box.children[n].lastChild.value=k[1]});apply()};
+document.getElementById('tb-copy').onclick=function(){var t=document.getElementById('tb-out');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+apply();
+})();
+</script></body></html>

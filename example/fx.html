@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vx FX pack</title>
+<link rel="stylesheet" href="../dist/vx.css"><link rel="stylesheet" href="../css/pro.css"><link rel="stylesheet" href="../css/vx-page-transitions.css"></head>
+<body class="bg-bg text-fg">
+<header class="vx-aurora-bg vx-noise text-white p-10 text-center" id="hero"><h1 class="text-5xl font-extrabold">FX pack</h1><p class="mt-2 opacity-80">noise, aurora, neon, spinning borders, rings, FAB, toast timer, transitions</p>
+<div class="mt-6 flex justify-center gap-4"><button class="vx-btn vx-btn-primary" data-vx-magnetic id="mag" type="button">Magnetic</button><button class="vx-btn vx-neon vx-neon-cyan" id="neon" type="button">Neon</button></div></header>
+<main class="max-w-5xl mx-auto p-6 grid gap-6">
+<section class="grid gap-6 md:grid-cols-3">
+<div class="vx-gradient-anim rounded-xl p-8 text-white font-bold" id="ganim">Animated gradient</div>
+<div class="vx-border-spin p-8 font-bold" id="bspin">Spinning border</div>
+<div class="vx-card p-8 grid place-items-center"><div data-vx-ring data-value="72" data-size="7rem" id="ring1" aria-label="Disk usage"></div></div></section>
+<section class="flex flex-wrap items-center gap-4"><p class="vx-neon-text vx-neon-pink text-2xl font-bold" id="ntext">Neon text</p>
+<div class="vx-ring-css" style="--vx-p:64" id="ringcss"></div>
+<button class="vx-btn" type="button" id="toastbtn">Show toast</button><button class="vx-btn" type="button" id="vtbtn">Transition toggle</button></section>
+<section id="panel" class="vx-card p-6"><p>State A</p></section>
+<form class="grid gap-3"><label class="has-checked:border-primary has-checked:bg-primary/10 flex items-center gap-2 rounded-lg border border-border p-3" id="hasl"><input type="checkbox" id="hasc"> Pick me (has-checked variant)</label></form>
+<a href="theme-builder.html" data-vx-transition="slide" id="vlink">Go to the theme builder with a slide transition</a>
+</main>
+<div data-vx-fab id="fab"><div class="vx-fab-actions"><button class="vx-fab-label" type="button" id="fa1">Add note</button><button class="vx-fab-label" type="button" id="fa2">Upload</button></div><button class="vx-fab vx-fab-main" type="button" aria-label="Quick actions"><span class="vx-fab-icon" aria-hidden="true">+</span></button></div>
+<script src="../dist/vx.ui.js"></script><script src="../dist/vx.pro.js"></script>
+<script>
+document.getElementById('toastbtn').onclick=function(){VXUI.toast('Saved with a timer',{type:'success',duration:3000})};
+document.getElementById('vtbtn').onclick=function(){var p=document.getElementById('panel');VXPro.transition(function(){p.firstElementChild.textContent=p.firstElementChild.textContent==='State A'?'State B':'State A'},'blur')};
+</script></body></html>

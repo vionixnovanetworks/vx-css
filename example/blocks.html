@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css page blocks</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+<style>main .grid>*{min-width:0}main pre{overflow:auto;max-width:100%}</style>
+</head>
+<body class="min-h-screen">
+<header class="vx-navbar">
+  <a class="vx-brand" href="index.html">vx-css</a>
+  <nav class="vx-nav"><a class="vx-nav-link" href="index.html">Core</a><a class="vx-nav-link" href="pro.html">Pro components</a><a class="vx-nav-link" href="editor.html">Full editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html" aria-current="page">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="blocks.html">Page blocks</a><a class="vx-nav-link" href="admin.html">Admin kit</a></nav>
+</header>
+<main class="vx-container py-8 space-y-12"><section class="space-y-2"><h1 class="text-3xl font-bold">Page blocks</h1><p class="text-muted-fg">Ready made pages and sections. Copy the HTML or take the file from the blocks folder.</p></section>
+<section class="space-y-3" id="auth-login"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Login</h2><button class="vx-btn" type="button" data-vx-copy="#src-auth-login" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-auth" style="min-height:0;padding:2rem 0">
+  <form onsubmit="return false" class="vx-auth-card" data-vx-validate novalidate action="/login" method="post">
+    <div class="vx-admin-brand"><i></i> Your App</div>
+    <div><h1>Welcome back</h1><p class="vx-muted">Sign in to continue.</p></div>
+    <div class="vx-field"><label class="vx-label" for="lg-email">Email</label><input class="vx-input" id="lg-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="vx-field"><label class="vx-label" for="lg-pw">Password</label><input class="vx-input" id="lg-pw" name="password" type="password" required minlength="8" autocomplete="current-password" data-vx-strength="off"></div>
+    <div class="flex items-center justify-between text-sm"><label class="flex items-center gap-2"><input type="checkbox" name="remember"> Remember me</label><a href="/forgot">Forgot password?</a></div>
+    <button class="vx-btn vx-btn-primary" type="submit">Sign in</button>
+    <div class="vx-auth-divider">or</div>
+    <button class="vx-btn" type="button">Continue with Google</button>
+    <p class="vx-muted text-center">No account? <a href="/register">Create one</a></p>
+  </form>
+</div></div><textarea id="src-auth-login" hidden>&lt;div class=&quot;vx-auth&quot;&gt;
+  &lt;form class=&quot;vx-auth-card&quot; data-vx-validate novalidate action=&quot;/login&quot; method=&quot;post&quot;&gt;
+    &lt;div class=&quot;vx-admin-brand&quot;&gt;&lt;i&gt;&lt;/i&gt; Your App&lt;/div&gt;
+    &lt;div&gt;&lt;h1&gt;Welcome back&lt;/h1&gt;&lt;p class=&quot;vx-muted&quot;&gt;Sign in to continue.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;lg-email&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;lg-email&quot; name=&quot;email&quot; type=&quot;email&quot; required autocomplete=&quot;email&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;lg-pw&quot;&gt;Password&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;lg-pw&quot; name=&quot;password&quot; type=&quot;password&quot; required minlength=&quot;8&quot; autocomplete=&quot;current-password&quot; data-vx-strength=&quot;off&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;flex items-center justify-between text-sm&quot;&gt;&lt;label class=&quot;flex items-center gap-2&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;remember&quot;&gt; Remember me&lt;/label&gt;&lt;a href=&quot;/forgot&quot;&gt;Forgot password?&lt;/a&gt;&lt;/div&gt;
+    &lt;button class=&quot;vx-btn vx-btn-primary&quot; type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;
+    &lt;div class=&quot;vx-auth-divider&quot;&gt;or&lt;/div&gt;
+    &lt;button class=&quot;vx-btn&quot; type=&quot;button&quot;&gt;Continue with Google&lt;/button&gt;
+    &lt;p class=&quot;vx-muted text-center&quot;&gt;No account? &lt;a href=&quot;/register&quot;&gt;Create one&lt;/a&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/auth-login.html</p></section>
+<section class="space-y-3" id="auth-register"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Register</h2><button class="vx-btn" type="button" data-vx-copy="#src-auth-register" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-auth" style="min-height:0;padding:2rem 0">
+  <form onsubmit="return false" class="vx-auth-card" data-vx-validate novalidate action="/register" method="post">
+    <div class="vx-admin-brand"><i></i> Your App</div>
+    <div><h1>Create your account</h1><p class="vx-muted">Free to start. No card needed.</p></div>
+    <div class="vx-field"><label class="vx-label" for="rg-name">Full name</label><input class="vx-input" id="rg-name" name="name" required minlength="2" autocomplete="name"></div>
+    <div class="vx-field"><label class="vx-label" for="rg-email">Email</label><input class="vx-input" id="rg-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="vx-field"><label class="vx-label" for="rg-pw">Password</label><input class="vx-input" id="rg-pw" name="password" type="password" required minlength="8" data-rule="password" data-vx-strength autocomplete="new-password"></div>
+    <div class="vx-field"><label class="vx-label" for="rg-pw2">Repeat password</label><input class="vx-input" id="rg-pw2" name="password_confirmation" type="password" required data-rule="match:#rg-pw" autocomplete="new-password"></div>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="terms" required> I accept the <a href="/terms">terms</a></label>
+    <button class="vx-btn vx-btn-primary" type="submit">Create account</button>
+    <p class="vx-muted text-center">Already registered? <a href="/login">Sign in</a></p>
+  </form>
+</div></div><textarea id="src-auth-register" hidden>&lt;div class=&quot;vx-auth&quot;&gt;
+  &lt;form class=&quot;vx-auth-card&quot; data-vx-validate novalidate action=&quot;/register&quot; method=&quot;post&quot;&gt;
+    &lt;div class=&quot;vx-admin-brand&quot;&gt;&lt;i&gt;&lt;/i&gt; Your App&lt;/div&gt;
+    &lt;div&gt;&lt;h1&gt;Create your account&lt;/h1&gt;&lt;p class=&quot;vx-muted&quot;&gt;Free to start. No card needed.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;rg-name&quot;&gt;Full name&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;rg-name&quot; name=&quot;name&quot; required minlength=&quot;2&quot; autocomplete=&quot;name&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;rg-email&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;rg-email&quot; name=&quot;email&quot; type=&quot;email&quot; required autocomplete=&quot;email&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;rg-pw&quot;&gt;Password&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;rg-pw&quot; name=&quot;password&quot; type=&quot;password&quot; required minlength=&quot;8&quot; data-rule=&quot;password&quot; data-vx-strength autocomplete=&quot;new-password&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;rg-pw2&quot;&gt;Repeat password&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;rg-pw2&quot; name=&quot;password_confirmation&quot; type=&quot;password&quot; required data-rule=&quot;match:#rg-pw&quot; autocomplete=&quot;new-password&quot;&gt;&lt;/div&gt;
+    &lt;label class=&quot;flex items-center gap-2 text-sm&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;terms&quot; required&gt; I accept the &lt;a href=&quot;/terms&quot;&gt;terms&lt;/a&gt;&lt;/label&gt;
+    &lt;button class=&quot;vx-btn vx-btn-primary&quot; type=&quot;submit&quot;&gt;Create account&lt;/button&gt;
+    &lt;p class=&quot;vx-muted text-center&quot;&gt;Already registered? &lt;a href=&quot;/login&quot;&gt;Sign in&lt;/a&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/auth-register.html</p></section>
+<section class="space-y-3" id="auth-forgot"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Forgot password</h2><button class="vx-btn" type="button" data-vx-copy="#src-auth-forgot" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-auth" style="min-height:0;padding:2rem 0">
+  <form onsubmit="return false" class="vx-auth-card" data-vx-validate novalidate action="/forgot" method="post">
+    <div><h1>Forgot your password?</h1><p class="vx-muted">Enter your email and we will send a reset link.</p></div>
+    <div class="vx-field"><label class="vx-label" for="fg-email">Email</label><input class="vx-input" id="fg-email" name="email" type="email" required autocomplete="email"></div>
+    <button class="vx-btn vx-btn-primary" type="submit">Send reset link</button>
+    <p class="vx-muted text-center"><a href="/login">Back to sign in</a></p>
+  </form>
+</div></div><textarea id="src-auth-forgot" hidden>&lt;div class=&quot;vx-auth&quot;&gt;
+  &lt;form class=&quot;vx-auth-card&quot; data-vx-validate novalidate action=&quot;/forgot&quot; method=&quot;post&quot;&gt;
+    &lt;div&gt;&lt;h1&gt;Forgot your password?&lt;/h1&gt;&lt;p class=&quot;vx-muted&quot;&gt;Enter your email and we will send a reset link.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;fg-email&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;fg-email&quot; name=&quot;email&quot; type=&quot;email&quot; required autocomplete=&quot;email&quot;&gt;&lt;/div&gt;
+    &lt;button class=&quot;vx-btn vx-btn-primary&quot; type=&quot;submit&quot;&gt;Send reset link&lt;/button&gt;
+    &lt;p class=&quot;vx-muted text-center&quot;&gt;&lt;a href=&quot;/login&quot;&gt;Back to sign in&lt;/a&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/auth-forgot.html</p></section>
+<section class="space-y-3" id="auth-otp"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Verification code</h2><button class="vx-btn" type="button" data-vx-copy="#src-auth-otp" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-auth" style="min-height:0;padding:2rem 0">
+  <form onsubmit="return false" class="vx-auth-card" action="/verify" method="post">
+    <div><h1>Check your phone</h1><p class="vx-muted">We sent a 6 digit code. Enter it below.</p></div>
+    <div data-vx-otp data-length="6" data-name="code" aria-label="Verification code"></div>
+    <button class="vx-btn vx-btn-primary" type="submit">Verify</button>
+    <p class="vx-muted text-center">Did not get it? <a href="/resend">Send again</a></p>
+  </form>
+</div></div><textarea id="src-auth-otp" hidden>&lt;div class=&quot;vx-auth&quot;&gt;
+  &lt;form class=&quot;vx-auth-card&quot; action=&quot;/verify&quot; method=&quot;post&quot;&gt;
+    &lt;div&gt;&lt;h1&gt;Check your phone&lt;/h1&gt;&lt;p class=&quot;vx-muted&quot;&gt;We sent a 6 digit code. Enter it below.&lt;/p&gt;&lt;/div&gt;
+    &lt;div data-vx-otp data-length=&quot;6&quot; data-name=&quot;code&quot; aria-label=&quot;Verification code&quot;&gt;&lt;/div&gt;
+    &lt;button class=&quot;vx-btn vx-btn-primary&quot; type=&quot;submit&quot;&gt;Verify&lt;/button&gt;
+    &lt;p class=&quot;vx-muted text-center&quot;&gt;Did not get it? &lt;a href=&quot;/resend&quot;&gt;Send again&lt;/a&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/auth-otp.html</p></section>
+<section class="space-y-3" id="landing-hero"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Landing hero</h2><button class="vx-btn" type="button" data-vx-copy="#src-landing-hero" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><section class="vx-hero">
+  <span class="vx-badge vx-badge-accent">New: liquid glass and 3D</span>
+  <h1>Build any interface without writing CSS</h1>
+  <p>Utility classes, finished components and a rich editor in one small framework that works with PHP, Node, Python, React and mobile web views.</p>
+  <div class="vx-hero-actions"><a class="vx-btn vx-btn-primary" href="#start">Get started</a><a class="vx-btn" href="#docs">Read the docs</a></div>
+</section></div><textarea id="src-landing-hero" hidden>&lt;section class=&quot;vx-hero&quot;&gt;
+  &lt;span class=&quot;vx-badge vx-badge-accent&quot;&gt;New: liquid glass and 3D&lt;/span&gt;
+  &lt;h1&gt;Build any interface without writing CSS&lt;/h1&gt;
+  &lt;p&gt;Utility classes, finished components and a rich editor in one small framework that works with PHP, Node, Python, React and mobile web views.&lt;/p&gt;
+  &lt;div class=&quot;vx-hero-actions&quot;&gt;&lt;a class=&quot;vx-btn vx-btn-primary&quot; href=&quot;#start&quot;&gt;Get started&lt;/a&gt;&lt;a class=&quot;vx-btn&quot; href=&quot;#docs&quot;&gt;Read the docs&lt;/a&gt;&lt;/div&gt;
+&lt;/section&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/landing-hero.html</p></section>
+<section class="space-y-3" id="landing-features"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Feature grid</h2><button class="vx-btn" type="button" data-vx-copy="#src-landing-features" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><section class="vx-features">
+  <div class="vx-feature"><div class="vx-feature-ico">&#9889;</div><h3>Instant builds</h3><p>Scans your pages and writes only the CSS you use.</p></div>
+  <div class="vx-feature"><div class="vx-feature-ico">&#129513;</div><h3>Real components</h3><p>Data tables, editors, charts, drawers and more from attributes.</p></div>
+  <div class="vx-feature"><div class="vx-feature-ico">&#127760;</div><h3>Every stack</h3><p>PHP, Node, Python, React, Vue and web views.</p></div>
+  <div class="vx-feature"><div class="vx-feature-ico">&#128274;</div><h3>Safe by default</h3><p>Built in HTML cleaning and accessible markup.</p></div>
+</section></div><textarea id="src-landing-features" hidden>&lt;section class=&quot;vx-features&quot;&gt;
+  &lt;div class=&quot;vx-feature&quot;&gt;&lt;div class=&quot;vx-feature-ico&quot;&gt;&amp;#9889;&lt;/div&gt;&lt;h3&gt;Instant builds&lt;/h3&gt;&lt;p&gt;Scans your pages and writes only the CSS you use.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-feature&quot;&gt;&lt;div class=&quot;vx-feature-ico&quot;&gt;&amp;#129513;&lt;/div&gt;&lt;h3&gt;Real components&lt;/h3&gt;&lt;p&gt;Data tables, editors, charts, drawers and more from attributes.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-feature&quot;&gt;&lt;div class=&quot;vx-feature-ico&quot;&gt;&amp;#127760;&lt;/div&gt;&lt;h3&gt;Every stack&lt;/h3&gt;&lt;p&gt;PHP, Node, Python, React, Vue and web views.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-feature&quot;&gt;&lt;div class=&quot;vx-feature-ico&quot;&gt;&amp;#128274;&lt;/div&gt;&lt;h3&gt;Safe by default&lt;/h3&gt;&lt;p&gt;Built in HTML cleaning and accessible markup.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/landing-features.html</p></section>
+<section class="space-y-3" id="pricing"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Pricing</h2><button class="vx-btn" type="button" data-vx-copy="#src-pricing" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><section class="vx-pricing">
+  <div class="vx-plan"><h3>Free</h3><div class="vx-plan-price">RM 0<small> /month</small></div><p class="text-sm text-muted-fg">For personal projects.</p><ul><li>Core CSS and utilities</li><li>Basic components</li><li>Community support</li></ul><a class="vx-btn" href="/signup">Start free</a></div>
+  <div class="vx-plan is-featured"><span class="vx-badge vx-badge-accent vx-plan-tag">Most popular</span><h3>Pro</h3><div class="vx-plan-price">RM 49<small> /month</small></div><p class="text-sm text-muted-fg">For freelancers and small teams.</p><ul><li>Everything in Free</li><li>Editor, charts, data tables</li><li>CRUD generator</li><li>Email support</li></ul><a class="vx-btn vx-btn-primary" href="/signup?plan=pro">Choose Pro</a></div>
+  <div class="vx-plan"><h3>Team</h3><div class="vx-plan-price">RM 149<small> /month</small></div><p class="text-sm text-muted-fg">For agencies.</p><ul><li>Everything in Pro</li><li>React Native and Flutter targets</li><li>Visual builder</li><li>Priority support</li></ul><a class="vx-btn" href="/contact">Contact us</a></div>
+</section></div><textarea id="src-pricing" hidden>&lt;section class=&quot;vx-pricing&quot;&gt;
+  &lt;div class=&quot;vx-plan&quot;&gt;&lt;h3&gt;Free&lt;/h3&gt;&lt;div class=&quot;vx-plan-price&quot;&gt;RM 0&lt;small&gt; /month&lt;/small&gt;&lt;/div&gt;&lt;p class=&quot;text-sm text-muted-fg&quot;&gt;For personal projects.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Core CSS and utilities&lt;/li&gt;&lt;li&gt;Basic components&lt;/li&gt;&lt;li&gt;Community support&lt;/li&gt;&lt;/ul&gt;&lt;a class=&quot;vx-btn&quot; href=&quot;/signup&quot;&gt;Start free&lt;/a&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-plan is-featured&quot;&gt;&lt;span class=&quot;vx-badge vx-badge-accent vx-plan-tag&quot;&gt;Most popular&lt;/span&gt;&lt;h3&gt;Pro&lt;/h3&gt;&lt;div class=&quot;vx-plan-price&quot;&gt;RM 49&lt;small&gt; /month&lt;/small&gt;&lt;/div&gt;&lt;p class=&quot;text-sm text-muted-fg&quot;&gt;For freelancers and small teams.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Everything in Free&lt;/li&gt;&lt;li&gt;Editor, charts, data tables&lt;/li&gt;&lt;li&gt;CRUD generator&lt;/li&gt;&lt;li&gt;Email support&lt;/li&gt;&lt;/ul&gt;&lt;a class=&quot;vx-btn vx-btn-primary&quot; href=&quot;/signup?plan=pro&quot;&gt;Choose Pro&lt;/a&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-plan&quot;&gt;&lt;h3&gt;Team&lt;/h3&gt;&lt;div class=&quot;vx-plan-price&quot;&gt;RM 149&lt;small&gt; /month&lt;/small&gt;&lt;/div&gt;&lt;p class=&quot;text-sm text-muted-fg&quot;&gt;For agencies.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Everything in Pro&lt;/li&gt;&lt;li&gt;React Native and Flutter targets&lt;/li&gt;&lt;li&gt;Visual builder&lt;/li&gt;&lt;li&gt;Priority support&lt;/li&gt;&lt;/ul&gt;&lt;a class=&quot;vx-btn&quot; href=&quot;/contact&quot;&gt;Contact us&lt;/a&gt;&lt;/div&gt;
+&lt;/section&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/pricing.html</p></section>
+<section class="space-y-3" id="error-404"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">404 page</h2><button class="vx-btn" type="button" data-vx-copy="#src-error-404" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-error-page"><div class="vx-error-code">404</div><h1>Page not found</h1><p class="text-muted-fg">The page you are looking for moved or never existed.</p><div class="flex gap-3"><a class="vx-btn vx-btn-primary" href="/">Go home</a><a class="vx-btn" href="javascript:history.back()">Go back</a></div></div></div><textarea id="src-error-404" hidden>&lt;div class=&quot;vx-error-page&quot;&gt;&lt;div class=&quot;vx-error-code&quot;&gt;404&lt;/div&gt;&lt;h1&gt;Page not found&lt;/h1&gt;&lt;p class=&quot;text-muted-fg&quot;&gt;The page you are looking for moved or never existed.&lt;/p&gt;&lt;div class=&quot;flex gap-3&quot;&gt;&lt;a class=&quot;vx-btn vx-btn-primary&quot; href=&quot;/&quot;&gt;Go home&lt;/a&gt;&lt;a class=&quot;vx-btn&quot; href=&quot;javascript:history.back()&quot;&gt;Go back&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/error-404.html</p></section>
+<section class="space-y-3" id="error-500"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">500 page</h2><button class="vx-btn" type="button" data-vx-copy="#src-error-500" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-error-page"><div class="vx-error-code">500</div><h1>Something went wrong</h1><p class="text-muted-fg">We have been told about it. Please try again in a moment.</p><a class="vx-btn vx-btn-primary" href="/">Back to safety</a></div></div><textarea id="src-error-500" hidden>&lt;div class=&quot;vx-error-page&quot;&gt;&lt;div class=&quot;vx-error-code&quot;&gt;500&lt;/div&gt;&lt;h1&gt;Something went wrong&lt;/h1&gt;&lt;p class=&quot;text-muted-fg&quot;&gt;We have been told about it. Please try again in a moment.&lt;/p&gt;&lt;a class=&quot;vx-btn vx-btn-primary&quot; href=&quot;/&quot;&gt;Back to safety&lt;/a&gt;&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/error-500.html</p></section>
+<section class="space-y-3" id="settings"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Settings page</h2><button class="vx-btn" type="button" data-vx-copy="#src-settings" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-settings">
+  <nav class="vx-settings-nav" aria-label="Settings"><a class="vx-admin-link is-active" href="#profile">Profile</a><a class="vx-admin-link" href="#security">Security</a><a class="vx-admin-link" href="#notifications">Notifications</a><a class="vx-admin-link" href="#billing">Billing</a></nav>
+  <div class="space-y-6">
+    <form id="profile" class="vx-card p-6 grid gap-4" data-vx-validate novalidate data-post="/settings/profile" data-swap="none" data-success-toast="Profile saved">
+      <h2 class="text-lg font-semibold">Profile</h2>
+      <div class="grid md:grid-cols-2 gap-4"><div class="vx-field"><label class="vx-label" for="st-name">Name</label><input class="vx-input" id="st-name" name="name" required value="Alex Tan"></div><div class="vx-field"><label class="vx-label" for="st-email">Email</label><input class="vx-input" id="st-email" name="email" type="email" required value="alex@example.com"></div></div>
+      <div class="vx-field"><label class="vx-label" for="st-bio">Bio</label><textarea class="vx-input" id="st-bio" name="bio" rows="3" maxlength="200"></textarea></div>
+      <div><button class="vx-btn vx-btn-primary" type="submit">Save changes</button></div>
+    </form>
+    <div id="notifications" class="vx-card p-6 grid gap-3"><h2 class="text-lg font-semibold">Notifications</h2>
+      <label class="flex items-center justify-between"><span>Email me about new activity</span><input type="checkbox" role="switch" checked></label>
+      <label class="flex items-center justify-between"><span>Weekly summary</span><input type="checkbox" role="switch"></label></div>
+    <div id="security" class="vx-card p-6 grid gap-3"><h2 class="text-lg font-semibold">Danger zone</h2><p class="text-sm text-muted-fg">Deleting your account removes all data.</p><div><button class="vx-btn vx-btn-danger" data-delete="/account" data-confirm="Delete your account permanently?" data-redirect="/goodbye">Delete account</button></div></div>
+  </div>
+</div></div><textarea id="src-settings" hidden>&lt;div class=&quot;vx-settings&quot;&gt;
+  &lt;nav class=&quot;vx-settings-nav&quot; aria-label=&quot;Settings&quot;&gt;&lt;a class=&quot;vx-admin-link is-active&quot; href=&quot;#profile&quot;&gt;Profile&lt;/a&gt;&lt;a class=&quot;vx-admin-link&quot; href=&quot;#security&quot;&gt;Security&lt;/a&gt;&lt;a class=&quot;vx-admin-link&quot; href=&quot;#notifications&quot;&gt;Notifications&lt;/a&gt;&lt;a class=&quot;vx-admin-link&quot; href=&quot;#billing&quot;&gt;Billing&lt;/a&gt;&lt;/nav&gt;
+  &lt;div class=&quot;space-y-6&quot;&gt;
+    &lt;form id=&quot;profile&quot; class=&quot;vx-card p-6 grid gap-4&quot; data-vx-validate novalidate data-post=&quot;/settings/profile&quot; data-swap=&quot;none&quot; data-success-toast=&quot;Profile saved&quot;&gt;
+      &lt;h2 class=&quot;text-lg font-semibold&quot;&gt;Profile&lt;/h2&gt;
+      &lt;div class=&quot;grid md:grid-cols-2 gap-4&quot;&gt;&lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;st-name&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;st-name&quot; name=&quot;name&quot; required value=&quot;Alex Tan&quot;&gt;&lt;/div&gt;&lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;st-email&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;vx-input&quot; id=&quot;st-email&quot; name=&quot;email&quot; type=&quot;email&quot; required value=&quot;alex@example.com&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;vx-field&quot;&gt;&lt;label class=&quot;vx-label&quot; for=&quot;st-bio&quot;&gt;Bio&lt;/label&gt;&lt;textarea class=&quot;vx-input&quot; id=&quot;st-bio&quot; name=&quot;bio&quot; rows=&quot;3&quot; maxlength=&quot;200&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;button class=&quot;vx-btn vx-btn-primary&quot; type=&quot;submit&quot;&gt;Save changes&lt;/button&gt;&lt;/div&gt;
+    &lt;/form&gt;
+    &lt;div id=&quot;notifications&quot; class=&quot;vx-card p-6 grid gap-3&quot;&gt;&lt;h2 class=&quot;text-lg font-semibold&quot;&gt;Notifications&lt;/h2&gt;
+      &lt;label class=&quot;flex items-center justify-between&quot;&gt;&lt;span&gt;Email me about new activity&lt;/span&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; checked&gt;&lt;/label&gt;
+      &lt;label class=&quot;flex items-center justify-between&quot;&gt;&lt;span&gt;Weekly summary&lt;/span&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+    &lt;div id=&quot;security&quot; class=&quot;vx-card p-6 grid gap-3&quot;&gt;&lt;h2 class=&quot;text-lg font-semibold&quot;&gt;Danger zone&lt;/h2&gt;&lt;p class=&quot;text-sm text-muted-fg&quot;&gt;Deleting your account removes all data.&lt;/p&gt;&lt;div&gt;&lt;button class=&quot;vx-btn vx-btn-danger&quot; data-delete=&quot;/account&quot; data-confirm=&quot;Delete your account permanently?&quot; data-redirect=&quot;/goodbye&quot;&gt;Delete account&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/settings.html</p></section>
+<section class="space-y-3" id="footer"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Footer</h2><button class="vx-btn" type="button" data-vx-copy="#src-footer" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><footer class="vx-footer"><div><strong>Your App</strong><p class="text-muted-fg">Made with vx-css.</p></div><div><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Changelog</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Contact</a></div><div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a></div></footer></div><textarea id="src-footer" hidden>&lt;footer class=&quot;vx-footer&quot;&gt;&lt;div&gt;&lt;strong&gt;Your App&lt;/strong&gt;&lt;p class=&quot;text-muted-fg&quot;&gt;Made with vx-css.&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;h4&gt;Product&lt;/h4&gt;&lt;a href=&quot;#&quot;&gt;Features&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Pricing&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Changelog&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;h4&gt;Company&lt;/h4&gt;&lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Blog&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;h4&gt;Legal&lt;/h4&gt;&lt;a href=&quot;#&quot;&gt;Privacy&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Terms&lt;/a&gt;&lt;/div&gt;&lt;/footer&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/footer.html</p></section>
+<section class="space-y-3" id="empty-state"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Empty state</h2><button class="vx-btn" type="button" data-vx-copy="#src-empty-state" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-card"><div class="vx-empty"><div class="vx-empty-icon">&#128230;</div><h3>No projects yet</h3><p>Create your first project to get started.</p><button class="vx-btn vx-btn-primary" data-vx-drawer-open="#new">New project</button></div></div></div><textarea id="src-empty-state" hidden>&lt;div class=&quot;vx-card&quot;&gt;&lt;div class=&quot;vx-empty&quot;&gt;&lt;div class=&quot;vx-empty-icon&quot;&gt;&amp;#128230;&lt;/div&gt;&lt;h3&gt;No projects yet&lt;/h3&gt;&lt;p&gt;Create your first project to get started.&lt;/p&gt;&lt;button class=&quot;vx-btn vx-btn-primary&quot; data-vx-drawer-open=&quot;#new&quot;&gt;New project&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/empty-state.html</p></section>
+<section class="space-y-3" id="stat-row"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold">Stat row</h2><button class="vx-btn" type="button" data-vx-copy="#src-stat-row" data-done="Copied">Copy HTML</button></div><div class="vx-card p-4 overflow-hidden"><div class="vx-grid-stats">
+  <div class="vx-stat"><span class="vx-stat-label">Revenue</span><span class="vx-stat-value" data-vx-counter="48200" data-prefix="RM ">0</span><span class="vx-stat-delta is-up">+12.4%</span></div>
+  <div class="vx-stat"><span class="vx-stat-label">Users</span><span class="vx-stat-value" data-vx-counter="3821">0</span><span class="vx-stat-delta is-up">+4.1%</span></div>
+  <div class="vx-stat"><span class="vx-stat-label">Churn</span><span class="vx-stat-value" data-vx-counter="2.4" data-decimals="1" data-suffix="%">0</span><span class="vx-stat-delta is-down">-0.3%</span></div>
+  <div class="vx-stat"><span class="vx-stat-label">Uptime</span><span class="vx-stat-value" data-vx-counter="99.98" data-decimals="2" data-suffix="%">0</span><span class="vx-stat-delta is-up">stable</span></div>
+</div></div><textarea id="src-stat-row" hidden>&lt;div class=&quot;vx-grid-stats&quot;&gt;
+  &lt;div class=&quot;vx-stat&quot;&gt;&lt;span class=&quot;vx-stat-label&quot;&gt;Revenue&lt;/span&gt;&lt;span class=&quot;vx-stat-value&quot; data-vx-counter=&quot;48200&quot; data-prefix=&quot;RM &quot;&gt;0&lt;/span&gt;&lt;span class=&quot;vx-stat-delta is-up&quot;&gt;+12.4%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-stat&quot;&gt;&lt;span class=&quot;vx-stat-label&quot;&gt;Users&lt;/span&gt;&lt;span class=&quot;vx-stat-value&quot; data-vx-counter=&quot;3821&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;vx-stat-delta is-up&quot;&gt;+4.1%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-stat&quot;&gt;&lt;span class=&quot;vx-stat-label&quot;&gt;Churn&lt;/span&gt;&lt;span class=&quot;vx-stat-value&quot; data-vx-counter=&quot;2.4&quot; data-decimals=&quot;1&quot; data-suffix=&quot;%&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;vx-stat-delta is-down&quot;&gt;-0.3%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;vx-stat&quot;&gt;&lt;span class=&quot;vx-stat-label&quot;&gt;Uptime&lt;/span&gt;&lt;span class=&quot;vx-stat-value&quot; data-vx-counter=&quot;99.98&quot; data-decimals=&quot;2&quot; data-suffix=&quot;%&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;vx-stat-delta is-up&quot;&gt;stable&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea><p class="text-xs text-muted-fg">File: blocks/stat-row.html</p></section>
+<dialog id="new" class="vx-drawer" data-side="right"><div class="p-6"><h2 class="text-lg font-semibold">New project</h2><button class="vx-btn" data-vx-drawer-close>Close</button></div></dialog></main></body></html>

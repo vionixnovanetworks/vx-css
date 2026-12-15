@@ -1,0 +1,3 @@
+/* Opt-in: cross-document (multi-page) view transitions. Include this file on every page that should animate.
+   Supported in Chromium; other browsers ignore it and navigate normally. */
+@view-transition{navigation:auto}

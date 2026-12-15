@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vx modern kit: anchors, tour, cropper, colour, PWA, notifications</title>
+<link rel="stylesheet" href="../dist/vx.css"><link rel="stylesheet" href="../css/pro.css"></head>
+<body class="bg-bg text-fg"><div class="vx-scroll-progress scroll-progress" data-vx-scroll-progress></div>
+<div data-vx-offline hidden>You are offline. Changes are saved and will sync later.</div>
+<main class="max-w-5xl mx-auto p-6 grid gap-8">
+<header class="flex items-center justify-between gap-4"><div><h1 class="text-3xl font-bold">Modern kit</h1><p class="text-muted-fg">Anchors, scroll effects, tour, cropper, OKLCH colour, PWA and notifications.</p></div>
+<div class="flex items-center gap-2"><button class="vx-btn" id="startTour" type="button" data-vx-tour-start="#homeTour" data-reset>Take the tour</button><div id="notes" data-vx-notify data-persist="demo-notes" data-toast data-title="Notifications"></div></div></header>
+
+<section aria-labelledby="a1"><h2 id="a1" class="text-xl font-semibold mb-2">1. Modern CSS layer</h2>
+<div class="grid gap-4 sm:grid-cols-2">
+<div class="vx-card p-4"><h3 class="font-semibold">Anchored popover</h3>
+<button class="vx-btn vx-btn-primary mt-2" id="popBtn" type="button" popovertarget="pop1" data-vx-anchor="pop1" data-placement="bottom-start">Open popover</button>
+<div id="pop1" popover class="vx-anchored" data-placement="bottom-start"><b>Anchored</b><p class="text-sm text-muted-fg">Follows its button and flips at the edge.</p></div>
+<p class="mt-3"><button class="vx-btn vx-btn-sm" id="tipBtn" type="button" data-vx-tip="I am a tooltip" data-side="top">Hover or focus me</button></p></div>
+<div class="vx-card p-4"><h3 class="font-semibold">Stagger and enter</h3>
+<ul id="stag" class="grid gap-2 mt-2" data-vx-stagger><li class="stagger animate-slide-up vx-card p-2">Dashboard</li><li class="stagger animate-slide-up vx-card p-2">Orders</li><li class="stagger animate-slide-up vx-card p-2">Customers</li><li class="stagger animate-slide-up vx-card p-2">Reports</li></ul>
+<div id="enterHost"><div class="starting:opacity-0 transition-opacity vx-card p-2 mt-2 opacity-100" id="enterBox">Fades in on load (starting: variant)</div></div></div>
+<div class="vx-card p-4"><h3 class="font-semibold">Styleable select</h3><select id="sel" class="vx-select mt-2"><option>Kuala Lumpur</option><option>Penang</option><option>Johor Bahru</option></select>
+<div class="mt-3" id="car" data-vx-snap><div class="flex gap-3"><div class="vx-card p-6 text-center">Slide 1</div><div class="vx-card p-6 text-center">Slide 2</div><div class="vx-card p-6 text-center">Slide 3</div></div></div></div>
+<div class="vx-card p-4"><h3 class="font-semibold">Scroll reveal</h3><p class="text-sm text-muted-fg">Scroll down to see cards 5 and 6 slide in.</p></div>
+</div></section>
+
+<section aria-labelledby="a2"><h2 id="a2" class="text-xl font-semibold mb-2">2. Tour, beacon and checklist</h2>
+<div class="grid gap-4 sm:grid-cols-2"><div class="vx-card p-4 flex gap-2 flex-wrap items-start"><button class="vx-btn" id="t-search" type="button">Search</button><button class="vx-btn" id="t-alerts" type="button" data-vx-beacon data-persist="demo-alerts">Alerts</button><button class="vx-btn vx-btn-primary" id="t-new" type="button">New report</button></div>
+<div class="vx-card p-4" id="check" data-vx-checklist data-persist="demo-check"><div data-vx-checklist-bar></div><p class="text-sm text-muted-fg" data-vx-checklist-label></p><div class="grid gap-2 mt-2"><label><input type="checkbox" data-key="tour" data-complete-on="tour:finish:homeTour"> Take the tour</label><label><input type="checkbox" data-key="alerts" data-complete-on="click:#t-alerts"> Open alerts</label><label><input type="checkbox" data-key="report" data-complete-on="click:#t-new"> Create a report</label></div></div></div>
+<ol hidden id="homeTour" data-vx-tour data-persist="homeTour"><li data-target="#t-search" data-title="Search" data-placement="bottom">Press / anywhere to search.</li><li data-target="#t-alerts" data-title="Alerts" data-placement="bottom">The pulsing dot means something is new.</li><li data-target="#t-new" data-title="Reports" data-placement="bottom">Create a report in one click.</li></ol></section>
+
+<section aria-labelledby="a3"><h2 id="a3" class="text-xl font-semibold mb-2">3. Image cropper and OKLCH colour</h2>
+<div class="grid gap-4 sm:grid-cols-2"><div class="vx-card p-4"><div id="crop" data-vx-cropper data-aspect="1" data-ratios="free,1,1.7778,0.8" data-shape="rect"></div></div>
+<div class="vx-card p-4 grid gap-3"><label class="text-sm">Brand colour<br><input id="cp" class="vx-input" data-vx-colorpicker data-alpha value="#4f46e5" data-swatches="#ef4444,#22c55e,#0ea5e9,#f59e0b"></label><label class="text-sm">As OKLCH<br><input id="cp2" class="vx-input" data-vx-colorpicker data-format="oklch" value="oklch(70% 0.15 160)"></label></div></div></section>
+
+<section aria-labelledby="a4"><h2 id="a4" class="text-xl font-semibold mb-2">4. PWA kit</h2>
+<div class="vx-card p-4 flex gap-2 flex-wrap items-center"><button class="vx-btn vx-btn-primary" data-vx-install hidden type="button">Install app</button><button class="vx-btn" id="sendQ" type="button">Save an action <span data-vx-queue-count>0</span></button><span class="text-sm text-muted-fg" id="pwaMsg" role="status">Run <code>vx pwa</code> to make the manifest, service worker and icons.</span></div></section>
+<div class="h-screen"></div>
+<section class="grid gap-4 sm:grid-cols-2"><div class="vx-card p-6 scroll-reveal">Card 5</div><div class="vx-card p-6 scroll-reveal-x">Card 6</div></section>
+<div class="h-64"></div>
+</main>
+<script src="../dist/vx.ui.js"></script><script src="../dist/vx.pro.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var img=document.createElement('canvas');img.width=800;img.height=600;var c=img.getContext('2d'),g=c.createLinearGradient(0,0,800,600);g.addColorStop(0,'#1e3a8a');g.addColorStop(.5,'#7c3aed');g.addColorStop(1,'#f97316');c.fillStyle=g;c.fillRect(0,0,800,600);c.fillStyle='#fde68a';c.beginPath();c.arc(600,150,70,0,7);c.fill();c.fillStyle='#0f172a';c.beginPath();c.moveTo(0,600);c.lineTo(180,300);c.lineTo(320,440);c.lineTo(500,230);c.lineTo(800,600);c.fill();
+document.getElementById('crop').vxCropper.load(img);
+document.getElementById('notes').vxNotify.push({id:'1',title:'Payment received',text:'RM 480 from Aiman',type:'success',time:Date.now()-120000},true);
+document.getElementById('notes').vxNotify.push({id:'2',title:'Server disk at 90%',text:'devstation-01',type:'danger',time:Date.now()-3600000},true);
+setTimeout(function(){VXPro.notify.push({id:'3',title:'New order #1044',text:'RM 129',type:'message'})},1200);
+document.getElementById('sendQ').onclick=function(){VXPro.pwa.send('/api/ping',{method:'POST',body:{t:Date.now()}}).then(function(r){document.getElementById('pwaMsg').textContent=r&&r.queued?'Offline: saved, will send later.':'Sent.'}).catch(function(){document.getElementById('pwaMsg').textContent='No server here (demo).'})};
+});
+</script></body></html>

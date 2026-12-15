@@ -1,0 +1,9 @@
+# Keeps `composer require` small: these folders stay in the repository but not in the installed package.
+/example        export-ignore
+/docs           export-ignore
+/tests          export-ignore
+/tools          export-ignore
+/dist/vx.full.css      export-ignore
+/dist/vx.full.min.css  export-ignore
+/.gitattributes export-ignore
+/.gitignore     export-ignore

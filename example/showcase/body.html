@@ -1,0 +1,299 @@
+<section id="buttons" data-title="Buttons">
+<h3>Colours</h3>
+<div class="row-wrap">
+<button class="vx-btn">Default</button><button class="vx-btn vx-btn-primary">Primary</button><button class="vx-btn vx-btn-secondary">Secondary</button><button class="vx-btn vx-btn-accent">Accent</button><button class="vx-btn vx-btn-success">Success</button><button class="vx-btn vx-btn-warning">Warning</button><button class="vx-btn vx-btn-danger">Danger</button><button class="vx-btn vx-btn-info">Info</button><button class="vx-btn vx-btn-light">Light</button><button class="vx-btn vx-btn-dark">Dark</button><button class="vx-btn vx-btn-link">Link</button>
+</div>
+<h3>Outline in every colour</h3>
+<div class="row-wrap">
+<button class="vx-btn vx-btn-outline">Outline</button><button class="vx-btn vx-btn-outline-primary">Primary</button><button class="vx-btn vx-btn-outline-secondary">Secondary</button><button class="vx-btn vx-btn-outline-accent">Accent</button><button class="vx-btn vx-btn-outline-success">Success</button><button class="vx-btn vx-btn-outline-warning">Warning</button><button class="vx-btn vx-btn-outline-danger">Danger</button><button class="vx-btn vx-btn-outline-info">Info</button><button class="vx-btn vx-btn-outline-dark">Dark</button>
+</div>
+<h3>Styles, sizes, states</h3>
+<div class="row-wrap">
+<button class="vx-btn vx-btn-soft">Soft</button><button class="vx-btn vx-btn-ghost">Ghost</button><button class="vx-btn vx-btn-glow vx-btn-primary">Glow</button><button class="vx-btn vx-btn-sm">Small</button><button class="vx-btn">Normal</button><button class="vx-btn vx-btn-lg">Large</button><button class="vx-btn vx-btn-primary" disabled>Disabled</button>
+</div>
+<button class="vx-btn vx-btn-primary vx-btn-block mt-3">Full width (vx-btn-block)</button>
+<h3>Button groups and toolbar</h3>
+<div class="row-wrap">
+<div class="vx-btn-group"><button class="vx-btn vx-btn-primary">Left</button><button class="vx-btn vx-btn-primary">Middle</button><button class="vx-btn vx-btn-primary">Right</button></div>
+<div class="vx-btn-group vx-btn-group-sm"><button class="vx-btn">Small</button><button class="vx-btn">Group</button></div>
+<div class="vx-btn-group vx-btn-group-lg"><button class="vx-btn">Large</button><button class="vx-btn">Group</button></div>
+<div class="vx-btn-group-vertical"><button class="vx-btn">Top</button><button class="vx-btn">Middle</button><button class="vx-btn">Bottom</button></div>
+</div>
+<div class="vx-btn-toolbar mt-3"><div class="vx-btn-group"><button class="vx-btn">1</button><button class="vx-btn">2</button><button class="vx-btn">3</button></div><div class="vx-btn-group"><button class="vx-btn">4</button><button class="vx-btn">5</button></div></div>
+<h3>Toggle buttons and close button</h3>
+<div class="row-wrap">
+<input type="checkbox" class="vx-btn-check" id="s-bc1"><label class="vx-btn vx-btn-outline-primary" for="s-bc1">Toggle me</label>
+<input type="radio" class="vx-btn-check" name="s-bcr" id="s-bc2" checked><label class="vx-btn vx-btn-outline-success" for="s-bc2">One</label>
+<input type="radio" class="vx-btn-check" name="s-bcr" id="s-bc3"><label class="vx-btn vx-btn-outline-success" for="s-bc3">Two</label>
+<button class="vx-btn-close" aria-label="Close"></button>
+</div>
+</section>
+
+<section id="choices" data-title="Radio, checkbox and switch">
+<h3>Checkbox</h3>
+<div class="row-wrap"><label class="vx-check"><input type="checkbox" checked> Checked</label><label class="vx-check"><input type="checkbox"> Unchecked</label><label class="vx-check"><input type="checkbox" disabled> Disabled</label></div>
+<h3>Radio</h3>
+<div class="row-wrap"><label class="vx-check"><input type="radio" name="s-r" checked> Option one</label><label class="vx-check"><input type="radio" name="s-r"> Option two</label><label class="vx-check"><input type="radio" name="s-r"> Option three</label><label class="vx-check"><input type="radio" name="s-r" disabled> Disabled</label></div>
+<h3>Switch</h3>
+<div class="row-wrap"><label class="vx-check">Notifications <input type="checkbox" class="vx-switch" checked></label><label class="vx-check">Dark mode <input type="checkbox" class="vx-switch"></label><label class="vx-check">Locked <input type="checkbox" class="vx-switch" disabled></label></div>
+<h3>Inline and reversed</h3>
+<div><label class="vx-check-inline vx-check"><input type="checkbox" checked> Inline one</label><label class="vx-check-inline vx-check"><input type="checkbox"> Inline two</label><label class="vx-check vx-check-reverse"><input type="checkbox"> Label on the left</label></div>
+</section>
+
+<section id="inputs" data-title="Inputs and text areas">
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-6"><div class="vx-field"><label class="vx-label" for="s-i1">Name</label><input id="s-i1" class="vx-input" placeholder="Ada Lovelace"><span class="vx-hint">A hint under the field.</span></div></div>
+<div class="vx-col-12 vx-col-md-6"><div class="vx-field"><label class="vx-label" for="s-i2">Email</label><input id="s-i2" type="email" class="vx-input" placeholder="you@example.com"></div></div>
+<div class="vx-col-12 vx-col-md-6"><div class="vx-field"><label class="vx-label" for="s-i3">Password</label><input id="s-i3" type="password" class="vx-input" value="secret123"></div></div>
+<div class="vx-col-12 vx-col-md-6"><div class="vx-field"><label class="vx-label" for="s-i4">Disabled</label><input id="s-i4" class="vx-input" value="Cannot edit" disabled></div></div>
+<div class="vx-col-12"><div class="vx-field"><label class="vx-label" for="s-i5">Message</label><textarea id="s-i5" class="vx-textarea" rows="3" placeholder="Write something"></textarea></div></div>
+</div>
+<h3>Sizes</h3>
+<div class="vx-row vx-g-2"><div class="vx-col-12 vx-col-md-4"><input class="vx-input vx-input-sm" placeholder="vx-input-sm"></div><div class="vx-col-12 vx-col-md-4"><input class="vx-input" placeholder="Default"></div><div class="vx-col-12 vx-col-md-4"><input class="vx-input vx-input-lg" placeholder="vx-input-lg"></div></div>
+<h3>Plain text and labels</h3>
+<input class="vx-input-plaintext" readonly value="Read-only plain text: email@example.com">
+<div class="row-wrap"><span class="vx-label vx-label-sm">vx-label-sm</span><span class="vx-label">vx-label</span><span class="vx-label vx-label-lg">vx-label-lg</span></div>
+</section>
+
+<section id="selects" data-title="Select, range and file">
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-4"><select class="vx-select vx-select-sm"><option>vx-select-sm</option><option>Two</option></select></div>
+<div class="vx-col-12 vx-col-md-4"><select class="vx-select"><option>Default select</option><option>Two</option></select></div>
+<div class="vx-col-12 vx-col-md-4"><select class="vx-select vx-select-lg"><option>vx-select-lg</option><option>Two</option></select></div>
+<div class="vx-col-12 vx-col-md-6"><label class="vx-label" for="s-rg">Range slider</label><input id="s-rg" type="range" class="vx-range" min="0" max="100" value="40"></div>
+<div class="vx-col-12 vx-col-md-6"><label class="vx-label" for="s-file">File</label><input id="s-file" type="file" class="vx-input"></div>
+</div>
+</section>
+
+<section id="groups" data-title="Input groups, floating labels, validation">
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-6">
+<div class="vx-input-group"><span class="vx-input-group-text">@</span><input class="vx-input" placeholder="Username"></div>
+<div class="vx-input-group mt-2"><input class="vx-input" placeholder="Search"><button class="vx-btn vx-btn-primary">Go</button></div>
+<div class="vx-input-group vx-input-group-sm mt-2"><span class="vx-input-group-text">$</span><input class="vx-input" placeholder="Small group"><span class="vx-input-group-text">.00</span></div>
+<div class="vx-input-group vx-input-group-lg mt-2"><span class="vx-input-group-text">RM</span><input class="vx-input" placeholder="Large group"></div>
+</div>
+<div class="vx-col-12 vx-col-md-6">
+<div class="vx-floating"><input class="vx-input" id="s-fl1" placeholder="Email"><label for="s-fl1">Email address</label></div>
+<div class="vx-floating mt-2"><input class="vx-input" id="s-fl2" type="password" placeholder="Password"><label for="s-fl2">Password</label></div>
+</div>
+<div class="vx-col-12 vx-col-md-6"><input class="vx-input vx-input-success" value="Looks good"><div class="vx-valid-feedback">Nice, that works.</div></div>
+<div class="vx-col-12 vx-col-md-6"><input class="vx-input vx-input-error" value="bad value"><div class="vx-invalid-feedback">Please enter a valid value.</div></div>
+</div>
+</section>
+
+<section id="badges" data-title="Badges, avatars, chips and tags">
+<h3>Badges</h3>
+<div class="row-wrap"><span class="vx-badge">Default</span><span class="vx-badge vx-badge-success">Success</span><span class="vx-badge vx-badge-warning">Warning</span><span class="vx-badge vx-badge-danger">Danger</span><span class="vx-badge vx-badge-info">Info</span><span class="vx-badge vx-badge-accent">Accent</span><span class="vx-badge vx-badge-neutral">Neutral</span><span class="vx-badge vx-badge-secondary">Secondary</span><span class="vx-badge vx-badge-light">Light</span><span class="vx-badge vx-badge-dark">Dark</span></div>
+<h3>Avatars</h3>
+<div class="row-wrap"><span class="vx-avatar">AL</span><span class="vx-avatar bg-primary text-primary-fg">GH</span><span class="vx-avatar size-14">LG</span><span class="vx-avatar-group"><span class="vx-avatar">A</span><span class="vx-avatar">B</span><span class="vx-avatar">C</span></span></div>
+<h3>Chips and tags</h3>
+<div class="row-wrap"><span class="vx-chip">Chip</span><span class="vx-chip">Removable <button class="vx-chip-x" aria-label="Remove">×</button></span><span class="vx-tag">Tag</span><span class="vx-kbd">Ctrl</span><span class="vx-kbd">K</span></div>
+</section>
+
+<section id="alerts" data-title="Alerts, callouts and toasts">
+<div class="vx-alert vx-alert-success">Success alert with <a class="vx-alert-link" href="#">a link</a></div>
+<div class="vx-alert vx-alert-warning mt-2">Warning alert</div>
+<div class="vx-alert vx-alert-danger mt-2">Danger alert</div>
+<div class="vx-alert vx-alert-info mt-2">Info alert</div>
+<div class="vx-alert vx-alert-primary mt-2">Primary alert</div>
+<div class="vx-alert vx-alert-dark mt-2 vx-alert-dismissible">Dismissible dark alert<button class="vx-btn-close vx-btn-close-white" aria-label="Close"></button></div>
+<h3>Callouts</h3>
+<div class="vx-callout vx-callout-info">Info callout</div>
+<div class="vx-callout vx-callout-success mt-2">Success callout</div>
+<div class="vx-callout vx-callout-warn mt-2">Warning callout</div>
+<div class="vx-callout vx-callout-danger mt-2">Danger callout</div>
+<h3>Toasts (tap)</h3>
+<div class="row-wrap"><button class="vx-btn" data-vx-toast="Saved">Plain</button><button class="vx-btn vx-btn-success" data-vx-toast="Saved!" data-vx-toast-type="success">Success</button><button class="vx-btn vx-btn-danger" data-vx-toast="Could not save" data-vx-toast-type="danger">Danger</button></div>
+</section>
+
+<section id="cards" data-title="Cards">
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-6"><div class="vx-card"><div class="vx-card-header">Sign up</div><div class="vx-card-body space-y-2"><h4 class="vx-card-title">Create your account</h4><p class="vx-card-subtitle">Takes under a minute</p><p class="vx-card-text">Header, body, footer and links.</p><a class="vx-card-link" href="#">Card link</a></div><div class="vx-card-footer flex justify-end gap-2"><button class="vx-btn vx-btn-ghost">Cancel</button><button class="vx-btn vx-btn-primary">Create</button></div></div></div>
+<div class="vx-col-12 vx-col-md-6"><div class="vx-card vx-card-hover"><div class="vx-card-body"><h4 class="vx-card-title">Hover card</h4><p class="vx-card-text">vx-card-hover lifts the card when you move over it.</p></div></div></div>
+</div>
+</section>
+
+<section id="lists" data-title="List group">
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-6"><ul class="vx-list-group"><li class="vx-list-group-item is-active">Active item</li><li class="vx-list-group-item">Second item</li><li class="vx-list-group-item is-disabled">Disabled item</li></ul>
+<div class="vx-list-group mt-3"><a href="#" class="vx-list-group-item vx-list-group-item-action">Clickable one</a><a href="#" class="vx-list-group-item vx-list-group-item-action">Clickable two</a></div></div>
+<div class="vx-col-12 vx-col-md-6"><ol class="vx-list-group vx-list-group-numbered"><li class="vx-list-group-item">First</li><li class="vx-list-group-item">Second</li></ol>
+<ul class="vx-list-group mt-3"><li class="vx-list-group-item vx-list-group-item-primary">Primary</li><li class="vx-list-group-item vx-list-group-item-success">Success</li><li class="vx-list-group-item vx-list-group-item-warning">Warning</li><li class="vx-list-group-item vx-list-group-item-danger">Danger</li></ul></div>
+</div>
+</section>
+
+<section id="tables" data-title="Tables">
+<div class="vx-table-wrap"><table class="vx-table vx-table-hover vx-table-striped"><thead><tr><th>Site</th><th>Plan</th><th>Status</th><th class="text-right">Revenue</th></tr></thead><tbody>
+<tr><td>shop.example</td><td>Pro</td><td><span class="vx-badge vx-badge-success">Live</span></td><td class="text-right">RM 1,240</td></tr>
+<tr><td>blog.example</td><td>Free</td><td><span class="vx-badge vx-badge-warning">Draft</span></td><td class="text-right">RM 0</td></tr>
+<tr><td>school.example</td><td>Pro</td><td><span class="vx-badge vx-badge-success">Live</span></td><td class="text-right">RM 860</td></tr></tbody></table></div>
+<h3>Bordered and small</h3>
+<div class="vx-table-wrap"><table class="vx-table vx-table-bordered vx-table-sm"><thead><tr><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td></tr><tr class="vx-table-primary"><td>4</td><td>5</td><td>6</td></tr><tr class="vx-table-danger"><td>7</td><td>8</td><td>9</td></tr></tbody></table></div>
+</section>
+
+<section id="navigation" data-title="Tabs, nav, navbar, breadcrumb, pagination">
+<h3>Tabs</h3>
+<div data-vx-tabs class="vx-card vx-card-body"><div class="vx-tablist" role="tablist"><button class="vx-tab" role="tab" data-vx-tab="s-t1" aria-selected="true">Overview</button><button class="vx-tab" role="tab" data-vx-tab="s-t2">Features</button><button class="vx-tab" role="tab" data-vx-tab="s-t3">Pricing</button></div><div class="vx-tabpanel" id="s-t1" role="tabpanel">Tabs work from data attributes.</div><div class="vx-tabpanel" id="s-t2" role="tabpanel" hidden>No JavaScript to write.</div><div class="vx-tabpanel" id="s-t3" role="tabpanel" hidden>Free core, paid Pro.</div></div>
+<h3>Pill tabs</h3>
+<div data-vx-tabs><div class="vx-tablist vx-tabs-pill" role="tablist"><button class="vx-tab" role="tab" data-vx-tab="s-p1" aria-selected="true">One</button><button class="vx-tab" role="tab" data-vx-tab="s-p2">Two</button></div><div class="vx-tabpanel p-3" id="s-p1" role="tabpanel">Panel one</div><div class="vx-tabpanel p-3" id="s-p2" role="tabpanel" hidden>Panel two</div></div>
+<h3>Nav variants</h3>
+<ul class="vx-nav"><li class="vx-nav-item"><a class="vx-nav-link" aria-current="page" href="#">Active</a></li><li class="vx-nav-item"><a class="vx-nav-link" href="#">Link</a></li><li class="vx-nav-item"><a class="vx-nav-link" href="#">Link</a></li></ul>
+<ul class="vx-nav vx-nav-underline mt-3"><li class="vx-nav-item"><a class="vx-nav-link" aria-current="page" href="#">Underline</a></li><li class="vx-nav-item"><a class="vx-nav-link" href="#">Other</a></li></ul>
+<ul class="vx-nav vx-nav-fill mt-3"><li class="vx-nav-item"><a class="vx-nav-link" href="#">Fill</a></li><li class="vx-nav-item"><a class="vx-nav-link" href="#">Longer label</a></li><li class="vx-nav-item"><a class="vx-nav-link" href="#">Tab</a></li></ul>
+<h3>Navbar</h3>
+<nav class="vx-navbar vx-navbar-expand-md flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-2"><a class="vx-navbar-brand" href="#">Brand</a><ul class="vx-navbar-nav"><li><a class="vx-nav-link" aria-current="page" href="#">Home</a></li><li><a class="vx-nav-link" href="#">Features</a></li><li><a class="vx-nav-link" href="#">Pricing</a></li></ul><button class="vx-navbar-toggler" aria-label="Menu"><span class="vx-navbar-toggler-icon"></span></button></nav>
+<nav class="vx-navbar vx-navbar-dark vx-navbar-expand flex items-center gap-4 p-3 rounded-lg mt-3"><a class="vx-navbar-brand" href="#">Dark bar</a><ul class="vx-navbar-nav"><li><a class="vx-nav-link" href="#">Link</a></li><li><a class="vx-nav-link" href="#">Link</a></li></ul></nav>
+<h3>Breadcrumb and pagination</h3>
+<nav class="vx-breadcrumb"><span class="vx-breadcrumb-item">Home</span><span class="vx-breadcrumb-item">Library</span><span class="vx-breadcrumb-item" aria-current="page">Data</span></nav>
+<ul class="vx-pagination mt-3"><li class="vx-page-item"><a class="vx-page-link" href="#">Prev</a></li><li class="vx-page-item is-active"><a class="vx-page-link" href="#">1</a></li><li class="vx-page-item"><a class="vx-page-link" href="#">2</a></li><li class="vx-page-item"><a class="vx-page-link" href="#">3</a></li><li class="vx-page-item"><a class="vx-page-link" href="#">Next</a></li></ul>
+<ul class="vx-pagination vx-pagination-sm mt-2"><li class="vx-page-item is-active"><a class="vx-page-link" href="#">1</a></li><li class="vx-page-item"><a class="vx-page-link" href="#">2</a></li></ul>
+</section>
+
+<section id="sidebar" data-title="Sidebar">
+<div class="vx-sidebar-layout rounded-xl border border-border overflow-hidden">
+<aside class="vx-sidebar">
+<a class="vx-sidebar-brand" href="#"><span class="vx-sidebar-icon">◆</span> Vionix</a>
+<div class="vx-sidebar-title">Main</div>
+<a class="vx-nav-link" aria-current="page" href="#"><span class="vx-sidebar-icon">▣</span><span class="vx-sidebar-label">Dashboard</span></a>
+<a class="vx-nav-link" href="#"><span class="vx-sidebar-icon">☰</span><span class="vx-sidebar-label">Orders</span><span class="vx-sidebar-badge">12</span></a>
+<details class="vx-sidebar-group" open><summary>Manage</summary><div class="vx-sidebar-sub"><a class="vx-nav-link" href="#">Customers</a><a class="vx-nav-link" href="#">Products</a></div></details>
+<div class="vx-sidebar-footer"><a class="vx-nav-link" href="#"><span class="vx-sidebar-icon">⚙</span><span class="vx-sidebar-label">Settings</span></a></div>
+</aside>
+<div class="vx-sidebar-content"><strong>Content area</strong><p class="text-sm opacity-70 mt-1">vx-sidebar-layout puts a sidebar and content side by side.</p></div>
+</div>
+<h3>Dark and collapsed (icons only)</h3>
+<div class="row-wrap items-start">
+<aside class="vx-sidebar vx-sidebar-dark vx-sidebar-sm rounded-xl"><a class="vx-sidebar-brand" href="#">Dark</a><a class="vx-nav-link" aria-current="page" href="#">Home</a><a class="vx-nav-link" href="#">Reports</a><a class="vx-nav-link" href="#">Team</a></aside>
+<aside class="vx-sidebar vx-sidebar-collapsed rounded-xl border border-border"><a class="vx-nav-link" aria-current="page" href="#"><span class="vx-sidebar-icon">▣</span><span class="vx-sidebar-label">Dashboard</span></a><a class="vx-nav-link" href="#"><span class="vx-sidebar-icon">☰</span><span class="vx-sidebar-label">Orders</span></a><a class="vx-nav-link" href="#"><span class="vx-sidebar-icon">⚙</span><span class="vx-sidebar-label">Settings</span></a></aside>
+</div>
+</section>
+
+<section id="slider" data-title="Slider and carousel">
+<h3>Basic with autoplay and loop</h3>
+<div data-vx-carousel data-loop data-autoplay="4000" class="h-40" aria-label="Basic slider"><div class="bg-primary text-primary-fg flex items-center justify-center text-2xl font-bold">Slide 1</div><div class="bg-accent text-accent-fg flex items-center justify-center text-2xl font-bold">Slide 2</div><div class="bg-success text-success-fg flex items-center justify-center text-2xl font-bold">Slide 3</div></div>
+<h3>Several per view, with breakpoints</h3>
+<div data-vx-carousel data-per-view="1" data-breakpoints="640:2,1024:3" data-gap="16" class="h-32" aria-label="Cards"><div class="bg-primary text-primary-fg flex items-center justify-center rounded-xl">1</div><div class="bg-accent text-accent-fg flex items-center justify-center rounded-xl">2</div><div class="bg-success text-success-fg flex items-center justify-center rounded-xl">3</div><div class="bg-danger text-danger-fg flex items-center justify-center rounded-xl">4</div><div class="bg-info text-info-fg flex items-center justify-center rounded-xl">5</div></div>
+<h3>Fade, coverflow and cards</h3>
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-4"><div data-vx-carousel data-effect="fade" data-loop class="h-36" aria-label="Fade"><div class="bg-primary text-primary-fg flex items-center justify-center font-bold">Fade 1</div><div class="bg-accent text-accent-fg flex items-center justify-center font-bold">Fade 2</div><div class="bg-success text-success-fg flex items-center justify-center font-bold">Fade 3</div></div></div>
+<div class="vx-col-12 vx-col-md-4"><div data-vx-carousel data-effect="coverflow" data-per-view="3" data-pagination="none" class="h-36 py-3" aria-label="Coverflow"><div class="bg-primary text-primary-fg flex items-center justify-center rounded-xl">1</div><div class="bg-accent text-accent-fg flex items-center justify-center rounded-xl">2</div><div class="bg-success text-success-fg flex items-center justify-center rounded-xl">3</div><div class="bg-danger text-danger-fg flex items-center justify-center rounded-xl">4</div></div></div>
+<div class="vx-col-12 vx-col-md-4"><div data-vx-carousel data-effect="cards" data-pagination="fraction" class="h-36" aria-label="Cards stack"><div class="bg-primary text-primary-fg flex items-center justify-center font-bold">Card 1</div><div class="bg-accent text-accent-fg flex items-center justify-center font-bold">Card 2</div><div class="bg-success text-success-fg flex items-center justify-center font-bold">Card 3</div></div></div>
+</div>
+<h3>Vertical and thumbnails</h3>
+<div class="vx-row vx-g-3">
+<div class="vx-col-12 vx-col-md-6"><div data-vx-carousel data-direction="vertical" data-pagination="progress" class="h-36" aria-label="Vertical"><div class="bg-primary text-primary-fg flex items-center justify-center font-bold">Up 1</div><div class="bg-accent text-accent-fg flex items-center justify-center font-bold">Up 2</div><div class="bg-success text-success-fg flex items-center justify-center font-bold">Up 3</div></div></div>
+<div class="vx-col-12 vx-col-md-6"><div data-vx-carousel data-thumbs="#show-thumbs" class="h-36" aria-label="With thumbnails"><div class="bg-primary text-primary-fg flex items-center justify-center font-bold">One</div><div class="bg-accent text-accent-fg flex items-center justify-center font-bold">Two</div><div class="bg-success text-success-fg flex items-center justify-center font-bold">Three</div></div><div id="show-thumbs"><div class="bg-primary text-primary-fg flex items-center justify-center">1</div><div class="bg-accent text-accent-fg flex items-center justify-center">2</div><div class="bg-success text-success-fg flex items-center justify-center">3</div></div></div>
+</div>
+</section>
+
+<section id="kits2" data-title="Scroll, code, data and layout kits">
+<h3>Reveal on scroll, sparklines</h3>
+<div class="vx-row vx-g-3"><div class="vx-col-6 vx-col-md-3"><div data-vx-reveal="up" class="p-4 rounded-xl bg-primary text-primary-fg text-center">Up</div></div><div class="vx-col-6 vx-col-md-3"><div data-vx-reveal="zoom" data-delay="100" class="p-4 rounded-xl bg-accent text-accent-fg text-center">Zoom</div></div><div class="vx-col-6 vx-col-md-3"><div data-vx-reveal="left" data-delay="200" class="p-4 rounded-xl bg-success text-success-fg text-center">Left</div></div><div class="vx-col-6 vx-col-md-3"><div class="p-4 text-center">Visits <span data-vx-spark="3,5,2,8,6,9,7" data-type="area" data-color="#16a34a"></span> <span data-vx-spark="4,2,6,3,8" data-type="bar"></span></div></div></div>
+<h3>Live fuzzy filter</h3>
+<input data-vx-filter="#k2-fruit" data-sort class="vx-input" placeholder="Type a fruit (try chry)"><ul id="k2-fruit" class="mt-2"><li>Apple</li><li>Banana</li><li>Cherry pie</li><li>Dragon fruit</li></ul>
+<h3>Syntax highlighting and code editor</h3>
+<pre data-vx-code data-lang="js" data-lines data-copy>
+const total = items.reduce((s, i) => s + i.price, 0); // add up
+console.log(`Total: ${total}`);
+</pre>
+<textarea data-vx-codeedit data-lang="css" data-lines>.card {
+  color: #fff;
+  padding: 1rem;
+}</textarea>
+<h3>Dashboard grid (drag to reorder, drag the corner to resize)</h3>
+<div data-vx-grid><div class="vx-widget" id="k2-a" data-w="6" data-h="2"><strong>Sales</strong></div><div class="vx-widget" id="k2-b" data-w="6" data-h="2"><strong>Visitors</strong></div><div class="vx-widget" id="k2-c" data-w="4" data-h="2"><strong>Tasks</strong></div></div>
+<h3>Masonry</h3>
+<div data-vx-masonry data-min="140" data-gap="12"><div class="p-4 rounded-lg bg-primary text-primary-fg h-24">1</div><div class="p-4 rounded-lg bg-accent text-accent-fg h-40">2</div><div class="p-4 rounded-lg bg-success text-success-fg h-28">3</div><div class="p-4 rounded-lg bg-warning text-warning-fg h-32">4</div><div class="p-4 rounded-lg bg-danger text-danger-fg h-20">5</div></div>
+<h3>Map</h3>
+<div data-vx-map data-lat="3.139" data-lng="101.6869" data-zoom="12" data-markers='[{"lat":3.139,"lng":101.6869,"title":"Kuala Lumpur","popup":"&lt;b&gt;Kuala Lumpur&lt;/b&gt;"}]'></div>
+<h3>Export</h3>
+<table id="k2-tb" class="vx-table"><thead><tr><th>Item</th><th>Qty</th></tr></thead><tbody><tr><td>Pens</td><td>12</td></tr><tr><td>Books</td><td>4</td></tr></tbody></table>
+<div class="mt-3 flex gap-2"><button class="vx-btn" data-vx-export="csv" data-target="#k2-tb">CSV</button><button class="vx-btn" data-vx-export="xls" data-target="#k2-tb">Excel</button><button class="vx-btn" data-vx-export="print" data-target="#k2-tb">PDF</button></div>
+</section>
+
+<section id="scrollbars" data-title="Scrollbars">
+<p class="text-sm opacity-70">Utilities: <code>scrollbar-thin</code>, <code>scrollbar-none</code>, <code>scrollbar-thumb-*</code>, <code>scrollbar-track-*</code>, <code>scrollbar-gutter-stable</code>, <code>no-scrollbar</code>. Component: <code>vx-scrollbar</code> and its variants.</p>
+<div class="vx-row vx-g-3 mt-3">
+<div class="vx-col-12 vx-col-md-4"><p class="text-xs opacity-60 mb-1">vx-scrollbar</p><div class="vx-scrollbar h-32 p-3 rounded-lg border border-border"><p>Scroll this box. The bar is thin, round and follows your theme.</p><p class="mt-2">More text here.</p><p class="mt-2">And more.</p><p class="mt-2">Keep going.</p><p class="mt-2">Almost there.</p><p class="mt-2">The end.</p></div></div>
+<div class="vx-col-12 vx-col-md-4"><p class="text-xs opacity-60 mb-1">vx-scrollbar vx-scrollbar-primary vx-scrollbar-track</p><div class="vx-scrollbar vx-scrollbar-primary vx-scrollbar-track vx-scrollbar-lg h-32 p-3 rounded-lg border border-border"><p>Primary coloured, with a visible track and a larger bar.</p><p class="mt-2">More text here.</p><p class="mt-2">And more.</p><p class="mt-2">Keep going.</p><p class="mt-2">Almost there.</p><p class="mt-2">The end.</p></div></div>
+<div class="vx-col-12 vx-col-md-4"><p class="text-xs opacity-60 mb-1">vx-scrollbar-hover (bar shows on hover)</p><div class="vx-scrollbar vx-scrollbar-hover vx-scrollbar-accent h-32 p-3 rounded-lg border border-border"><p>The bar stays hidden until you move over the box.</p><p class="mt-2">More text here.</p><p class="mt-2">And more.</p><p class="mt-2">Keep going.</p><p class="mt-2">Almost there.</p><p class="mt-2">The end.</p></div></div>
+</div>
+<h3>Utilities</h3>
+<div class="vx-row vx-g-3"><div class="vx-col-12 vx-col-md-6"><p class="text-xs opacity-60 mb-1">scrollbar-thin scrollbar-thumb-primary scrollbar-track-surface-2</p><div class="h-24 overflow-y-auto scrollbar-thin scrollbar-thumb-primary scrollbar-track-surface-2 p-3 rounded-lg border border-border"><p>Utility classes only, no component class.</p><p class="mt-2">Line two.</p><p class="mt-2">Line three.</p><p class="mt-2">Line four.</p><p class="mt-2">Line five.</p></div></div>
+<div class="vx-col-12 vx-col-md-6"><p class="text-xs opacity-60 mb-1">vx-scrollbar-hide (still scrolls, bar hidden)</p><div class="vx-scrollbar-hide h-24 overflow-y-auto p-3 rounded-lg border border-border"><p>Scrolls with a finger or wheel but shows no bar.</p><p class="mt-2">Line two.</p><p class="mt-2">Line three.</p><p class="mt-2">Line four.</p><p class="mt-2">Line five.</p></div></div></div>
+</section>
+
+<section id="dropdowns" data-title="Dropdowns and menus">
+<div class="row-wrap">
+<div data-vx-dropdown><button class="vx-btn vx-btn-outline" data-vx-dropdown-trigger aria-expanded="false">Menu ▾</button><div class="vx-dropdown-menu"><button class="vx-dropdown-item">Profile</button><button class="vx-dropdown-item">Settings</button><div class="vx-dropdown-sep"></div><button class="vx-dropdown-item text-danger">Sign out</button></div></div>
+<div data-vx-dropdown class="vx-dropdown-end"><button class="vx-btn vx-btn-outline" data-vx-dropdown-trigger aria-expanded="false">Right aligned ▾</button><div class="vx-dropdown-menu"><div class="vx-dropdown-header">Header</div><button class="vx-dropdown-item">Action</button><span class="vx-dropdown-item-text">Plain text</span></div></div>
+<div data-vx-dropdown><button class="vx-btn vx-btn-outline" data-vx-dropdown-trigger aria-expanded="false">Dark menu ▾</button><div class="vx-dropdown-menu vx-dropdown-menu-dark"><button class="vx-dropdown-item">Action</button><button class="vx-dropdown-item">Another</button></div></div>
+</div>
+</section>
+
+<section id="overlays" data-title="Modal, drawer, tooltip and popover">
+<div class="row-wrap">
+<button class="vx-btn vx-btn-primary" data-vx-modal-open="#s-modal">Open modal</button>
+<button class="vx-btn" data-vx-modal-open="#s-modal-lg">Large modal</button>
+<button class="vx-btn" data-vx-modal-open="#s-modal-full">Fullscreen modal</button>
+<button class="vx-btn" data-vx-tip="A tooltip" data-side="top">Hover for tooltip</button><button class="vx-btn" data-vx-tip="Below the button" data-side="bottom">Bottom tooltip</button>
+</div>
+<dialog id="s-modal" class="vx-modal"><div class="vx-modal-body"><h2 class="vx-modal-title">Delete this item?</h2><p>This cannot be undone.</p></div><div class="vx-modal-actions"><button class="vx-btn vx-btn-ghost" data-vx-modal-close>Cancel</button><button class="vx-btn vx-btn-danger" data-vx-modal-close data-vx-toast="Deleted" data-vx-toast-type="danger">Delete</button></div></dialog>
+<dialog id="s-modal-lg" class="vx-modal vx-modal-lg"><div class="vx-modal-header"><strong>Large modal</strong><button class="vx-btn-close" data-vx-modal-close aria-label="Close"></button></div><div class="vx-modal-body">vx-modal-lg</div><div class="vx-modal-footer"><button class="vx-btn" data-vx-modal-close>Close</button></div></dialog>
+<dialog id="s-modal-full" class="vx-modal vx-modal-fullscreen"><div class="vx-modal-header"><strong>Fullscreen</strong><button class="vx-btn-close" data-vx-modal-close aria-label="Close"></button></div><div class="vx-modal-body">vx-modal-fullscreen</div></dialog>
+<p class="text-sm opacity-70 mt-3">Drawers (side panels) are part of the Layout kit. See the catalog page "Layout kit".</p>
+</section>
+
+<section id="disclosure" data-title="Accordion and collapse">
+<button class="vx-btn vx-btn-soft" data-vx-collapse="#s-collapse">Show or hide</button>
+<div class="vx-collapse" id="s-collapse"><div><p class="pt-3">Hidden content slides open. The grid-row animation works for any height.</p></div></div>
+<div data-vx-accordion="single" class="space-y-2 mt-4"><details class="vx-accordion-item" open><summary>Do I need Node?</summary><div class="vx-accordion-body">No. The PHP engine builds the CSS on any cPanel host.</div></details><details class="vx-accordion-item"><summary>Can I use my own values?</summary><div class="vx-accordion-body">Yes: <code>w-[37px]</code> or <code>bg-[#0f0]</code>.</div></details><details class="vx-accordion-item"><summary>Is there a flush style?</summary><div class="vx-accordion-body">Yes, vx-accordion-flush.</div></details></div>
+</section>
+
+<section id="feedback" data-title="Progress, spinners and skeletons">
+<h3>Progress</h3>
+<div class="vx-progress"><span class="w-[72%]"></span></div>
+<div class="vx-progress vx-progress-success mt-3"><span class="w-3/5"></span></div>
+<div class="vx-progress vx-progress-lg vx-progress-striped vx-progress-animated mt-3"><span class="w-1/2"></span></div>
+<div class="vx-progress vx-progress-sm vx-progress-danger mt-3"><span class="w-1/4"></span></div>
+<h3>Spinners</h3>
+<div class="row-wrap"><div class="vx-spinner"></div><div class="vx-spinner vx-spinner-sm"></div><div class="vx-spinner vx-spinner-lg"></div><div class="vx-spinner-grow"></div><div class="vx-spinner-grow vx-spinner-lg text-primary"></div></div>
+<h3>Skeleton and placeholder</h3>
+<div class="vx-skeleton vx-skeleton-lg w-1/2"></div><div class="vx-skeleton vx-skeleton-wave mt-2 w-full"></div><div class="vx-skeleton vx-skeleton-sm mt-2 w-2/3"></div>
+<p class="vx-placeholder-glow mt-3"><span class="vx-placeholder w-1/3"></span> <span class="vx-placeholder w-1/4"></span></p>
+</section>
+
+<section id="layout" data-title="Grid and containers">
+<div class="vx-row vx-g-2 text-center"><div class="vx-col"><div class="p-3 rounded-lg bg-primary text-primary-fg">vx-col</div></div><div class="vx-col"><div class="p-3 rounded-lg bg-primary text-primary-fg">vx-col</div></div><div class="vx-col"><div class="p-3 rounded-lg bg-primary text-primary-fg">vx-col</div></div></div>
+<div class="vx-row vx-g-2 text-center mt-2"><div class="vx-col-8"><div class="p-3 rounded-lg bg-accent text-accent-fg">vx-col-8</div></div><div class="vx-col-4"><div class="p-3 rounded-lg bg-success text-success-fg">vx-col-4</div></div></div>
+<div class="vx-row vx-g-2 text-center mt-2"><div class="vx-col-12 vx-col-md-6 vx-col-lg-3"><div class="p-3 rounded-lg bg-surface-2">md-6 lg-3</div></div><div class="vx-col-12 vx-col-md-6 vx-col-lg-3"><div class="p-3 rounded-lg bg-surface-2">md-6 lg-3</div></div><div class="vx-col-12 vx-col-md-6 vx-col-lg-3"><div class="p-3 rounded-lg bg-surface-2">md-6 lg-3</div></div><div class="vx-col-12 vx-col-md-6 vx-col-lg-3"><div class="p-3 rounded-lg bg-surface-2">md-6 lg-3</div></div></div>
+<div class="vx-row vx-g-0 text-center mt-2"><div class="vx-col-4 vx-offset-4"><div class="p-2 rounded-lg bg-warning text-warning-fg">vx-offset-4</div></div></div>
+<div class="vx-container-fluid bg-surface-2 p-3 rounded-lg text-center mt-3">vx-container-fluid</div>
+</section>
+
+<section id="typography" data-title="Typography and helpers">
+<p class="vx-display-5">Display 5</p><p class="vx-h2">vx-h2 on a paragraph</p><p class="vx-lead">A lead paragraph that stands out from the body text.</p>
+<p>Text with <mark class="vx-mark">marked words</mark>, <span class="vx-kbd">Ctrl</span> + <span class="vx-kbd">K</span> and <code>inline code</code>.</p>
+<blockquote class="vx-blockquote"><p>A well-known quote goes here.</p><div class="vx-blockquote-footer">Someone famous</div></blockquote>
+<ul class="vx-list-unstyled"><li>No bullets</li><li>No padding</li></ul>
+<ul class="vx-list-inline"><li class="vx-list-inline-item">One</li><li class="vx-list-inline-item">Two</li><li class="vx-list-inline-item">Three</li></ul>
+<div class="row-wrap mt-3"><div class="vx-ratio vx-ratio-16x9 w-1/3"><div class="bg-primary text-primary-fg flex items-center justify-center rounded-lg">16:9</div></div><div class="vx-ratio vx-ratio-1x1 w-1/6"><div class="bg-accent text-accent-fg flex items-center justify-center rounded-lg">1:1</div></div></div>
+<div class="row-wrap mt-3"><button class="vx-btn vx-focus-ring">Focus me (Tab)</button><button class="vx-btn vx-focus-ring vx-focus-ring-danger">Red ring</button><span class="vx-vr"></span><a href="#" class="vx-icon-link">Icon link <span>→</span></a></div>
+</section>
+
+<section id="effects" data-title="Glass, neon and effects">
+<h3>Liquid glass (needs a colourful background)</h3>
+<div class="relative p-8 rounded-2xl bg-gradient-aurora flex flex-wrap items-center gap-4 w-full">
+<div class="vx-liquid vx-liquid-nav"><a aria-current="page" href="#">Home</a><a href="#">Music</a><a href="#">Photos</a></div>
+<button class="vx-liquid vx-liquid-btn vx-liquid-interactive text-white">Liquid button</button>
+<div class="vx-liquid vx-liquid-pill px-4 py-2 text-white">Pill</div>
+<div class="liquid-glass p-4 rounded-lg text-white">liquid-glass</div>
+<div class="liquid-glass-dark p-4 rounded-lg text-white">liquid-glass-dark</div>
+<div class="glass p-4 rounded-lg text-white">glass</div>
+</div>
+<h3>Backgrounds and borders</h3>
+<div class="vx-row vx-g-3"><div class="vx-col-12 vx-col-md-4"><div class="vx-aurora-bg vx-noise rounded-xl p-8 font-bold text-white">vx-aurora-bg vx-noise</div></div><div class="vx-col-12 vx-col-md-4"><div class="vx-gradient-anim rounded-xl p-8 font-bold text-white">vx-gradient-anim</div></div><div class="vx-col-12 vx-col-md-4"><div class="vx-border-spin p-8 font-bold text-fg rounded-xl">vx-border-spin</div></div></div>
+<h3>Neon</h3>
+<div class="rounded-xl p-8 bg-black flex items-center gap-4 flex-wrap"><button class="vx-btn vx-neon vx-neon-cyan">Neon</button><button class="vx-btn vx-neon vx-neon-pink">Pink</button><button class="vx-btn vx-neon vx-neon-green">Green</button><span class="vx-neon-text vx-neon-pink text-2xl font-bold">Neon text</span></div>
+</section>

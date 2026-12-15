@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css form kit and layout components</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+<style>main .grid>*{min-width:0}main pre{overflow:auto;max-width:100%}</style>
+</head>
+<body class="min-h-screen">
+<header class="vx-navbar">
+  <a class="vx-brand" href="index.html">vx-css</a>
+  <nav class="vx-nav"><a class="vx-nav-link" href="index.html">Core</a><a class="vx-nav-link" href="pro.html">Pro components</a><a class="vx-nav-link" href="editor.html">Full editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html" aria-current="page">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="blocks.html">Page blocks</a><a class="vx-nav-link" href="admin.html">Admin kit</a></nav>
+</header>
+<main class="vx-container py-8 space-y-14">
+  <section class="space-y-2">
+    <h1 class="text-3xl font-bold">Form kit and layout components</h1>
+    <p class="text-muted-fg">Everything starts from attributes. No JavaScript to write. Each block shows the markup you would copy.</p>
+  </section>
+
+  <section class="space-y-4" id="validation">
+    <h2 class="text-2xl font-semibold">1. Validation <code class="text-base">form[data-vx-validate]</code></h2>
+    <form id="f1" data-vx-validate data-vx-autosave="demo-signup" class="vx-card p-6 grid md:grid-cols-2 gap-4" action="#" onsubmit="event.preventDefault();VXUI&amp;&amp;VXUI.toast('Form is valid. Submitted!',{type:'success'})">
+      <div class="vx-field"><label class="vx-label" for="name">Full name</label><input class="vx-input" id="name" name="name" required minlength="3" data-rule="alpha" autocomplete="name"></div>
+      <div class="vx-field"><label class="vx-label" for="email">Email</label><input class="vx-input" id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="vx-field"><label class="vx-label" for="phone">Phone (masked)</label><input class="vx-input" id="phone" name="phone" data-vx-mask="(000) 000-0000" data-rule="phone" required></div>
+      <div class="vx-field"><label class="vx-label" for="card">Card number (masked)</label><input class="vx-input" id="card" name="card" data-vx-mask="0000 0000 0000 0000" data-mask-raw></div>
+      <div class="vx-field"><label class="vx-label" for="amount">Amount (currency mask)</label><input class="vx-input" id="amount" name="amount" data-vx-mask data-mask-type="currency" data-prefix="RM " placeholder="RM 0.00"></div>
+      <div class="vx-field"><label class="vx-label" for="pw">Password (strength meter)</label><input class="vx-input" id="pw" name="pw" type="password" data-vx-strength required data-rule="password"></div>
+      <div class="vx-field"><label class="vx-label" for="pw2">Repeat password</label><input class="vx-input" id="pw2" name="pw2" type="password" required data-rule="match:#pw" data-msg-match="Passwords do not match."></div>
+      <div class="vx-field"><label class="vx-label" for="tags">Skills (tags, press Enter)</label><input id="tags" name="tags" data-vx-tags value="php,css" data-max="6" placeholder="Add skill"></div>
+      <div class="vx-field md:col-span-2"><label class="flex items-center gap-2"><input type="checkbox" name="terms" required data-msg="Please accept the terms."> I accept the terms</label></div>
+      <div class="md:col-span-2"><button class="vx-btn vx-btn-primary" type="submit">Create account</button></div>
+    </form>
+    <p class="text-sm text-muted-fg">Errors show beside the field after you leave it, are announced to screen readers, and the first invalid field gets focus on submit. Your draft is saved in this browser (<code>data-vx-autosave</code>).</p>
+  </section>
+
+  <section class="space-y-4" id="inputs">
+    <h2 class="text-2xl font-semibold">2. OTP, rating, sliders</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="vx-card p-6 space-y-3"><h3 class="font-semibold">One-time code</h3><div id="otp" data-vx-otp data-length="6" data-name="code"></div><p id="otpout" class="text-sm text-muted-fg" aria-live="polite">Type or paste a 6 digit code.</p></div>
+      <div class="vx-card p-6 space-y-3"><h3 class="font-semibold">Rating</h3><div id="rate" data-vx-rating data-name="stars" data-value="3" aria-label="Your rating"></div><div data-vx-rating data-readonly data-value="4.5" aria-label="Average rating 4.5"></div></div>
+      <div class="vx-card p-6 space-y-3"><h3 class="font-semibold">Slider</h3><input type="range" id="sl" data-vx-slider min="0" max="100" value="40" data-suffix="%" aria-label="Volume"></div>
+      <div class="vx-card p-6 space-y-3"><h3 class="font-semibold">Price range</h3><div id="rng" data-vx-range data-min="0" data-max="1000" data-from="200" data-to="700" data-prefix="RM " data-name="price"></div></div>
+    </div>
+  </section>
+
+  <section class="space-y-4" id="stepper">
+    <h2 class="text-2xl font-semibold">3. Stepper <code class="text-base">data-vx-stepper</code></h2>
+    <div id="st" data-vx-stepper class="vx-card p-6">
+      <div data-step="Account"><div class="vx-field"><label class="vx-label" for="s-email">Email</label><input class="vx-input" id="s-email" name="s_email" type="email" required></div></div>
+      <div data-step="Profile"><div class="vx-field"><label class="vx-label" for="s-name">Display name</label><input class="vx-input" id="s-name" name="s_name" required minlength="2"></div></div>
+      <div data-step="Done"><p>All set. Thanks for filling in the steps.</p></div>
+      <div class="flex gap-2 mt-4"><button type="button" class="vx-btn" data-step-prev>Back</button><button type="button" class="vx-btn vx-btn-primary" data-step-next>Next</button><button type="button" class="vx-btn vx-btn-primary" data-step-finish hidden>Finish</button></div>
+    </div>
+  </section>
+
+  <section class="space-y-4" id="drawer">
+    <h2 class="text-2xl font-semibold">4. Drawer <code class="text-base">dialog.vx-drawer</code></h2>
+    <div class="flex flex-wrap gap-2">
+      <button class="vx-btn vx-btn-primary" data-vx-drawer-open="#d-right">Right</button><button class="vx-btn" data-vx-drawer-open="#d-left">Left</button><button class="vx-btn" data-vx-drawer-open="#d-bottom">Bottom sheet</button>
+    </div>
+    <dialog id="d-right" class="vx-drawer" data-side="right"><div class="vx-drawer-head"><h3 class="font-semibold">Settings</h3><button class="vx-btn vx-btn-ghost" data-vx-drawer-close aria-label="Close">×</button></div><div class="vx-drawer-body space-y-3"><p>Esc, the close button or a click outside closes it. Focus returns to the button.</p><label class="flex items-center gap-2"><input type="checkbox"> Email me updates</label></div></dialog>
+    <dialog id="d-left" class="vx-drawer" data-side="left"><div class="vx-drawer-head"><h3 class="font-semibold">Menu</h3><button class="vx-btn vx-btn-ghost" data-vx-drawer-close aria-label="Close">×</button></div><nav class="vx-drawer-body space-y-2"><a href="#" class="block">Dashboard</a><a href="#" class="block">Orders</a><a href="#" class="block">Customers</a></nav></dialog>
+    <dialog id="d-bottom" class="vx-drawer" data-side="bottom"><div class="vx-drawer-head"><h3 class="font-semibold">Share</h3><button class="vx-btn vx-btn-ghost" data-vx-drawer-close aria-label="Close">×</button></div><div class="vx-drawer-body"><p>Bottom sheets suit phones.</p></div></dialog>
+  </section>
+
+  <section class="space-y-4" id="split">
+    <h2 class="text-2xl font-semibold">5. Splitter <code class="text-base">data-vx-split</code></h2>
+    <div class="vx-card" style="height:14rem"><div id="sp" data-vx-split data-persist="demo-split" data-min="15"><div class="p-4">Left pane (drag the bar or use arrow keys)</div><div class="p-4">Middle</div><div class="p-4">Right</div></div></div>
+  </section>
+
+  <section class="space-y-4" id="tree">
+    <h2 class="text-2xl font-semibold">6. Tree <code class="text-base">data-vx-tree</code></h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="vx-card p-4"><div id="tr1" data-vx-tree data-select="multi"><ul>
+        <li data-open>src<ul><li data-open>components<ul><li>Button.php</li><li>Card.php</li></ul></li><li>index.php</li></ul></li>
+        <li>docs<ul><li>README.md</li><li>LICENSE</li></ul></li><li>vx.config.json</li></ul></div></div>
+      <div class="vx-card p-4"><div id="tr2" data-vx-tree data-checkbox data-nodes='[{"label":"Permissions","open":true,"children":[{"label":"Read","id":"read"},{"label":"Write","id":"write"},{"label":"Admin","children":[{"label":"Users","id":"users"},{"label":"Billing","id":"billing"}]}]}]'></div><p id="trout" class="text-sm text-muted-fg mt-2">Checked: none</p></div>
+    </div>
+  </section>
+
+  <section class="space-y-4" id="virtual">
+    <h2 class="text-2xl font-semibold">7. Virtual list <code class="text-base">data-vx-virtual</code></h2>
+    <div id="vl" data-vx-virtual data-count="100000" data-row-height="36" data-template="Row {i} of 100,000" style="height:16rem" aria-label="100,000 rows"></div>
+    <p class="text-sm text-muted-fg">100,000 rows, only about 20 are ever in the page.</p>
+  </section>
+</main>
+<script>
+document.addEventListener('vx:otp',function(e){document.getElementById('otpout').textContent=e.detail.complete?'Code entered: '+e.detail.value:'Entered '+e.detail.value.length+' of 6'});
+document.addEventListener('vx:treecheck',function(e){document.getElementById('trout').textContent='Checked: '+(e.detail.ids.join(', ')||'none')});
+</script>
+</body>
+</html>

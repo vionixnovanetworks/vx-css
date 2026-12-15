@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css media, charts and utility components</title>
+<link rel="stylesheet" href="../dist/vx.css">
+<script src="../dist/vx.ui.js" defer></script>
+<script src="../dist/vx.pro.js" defer></script>
+<style>main .grid>*{min-width:0}main pre{overflow:auto;max-width:100%}</style>
+</head>
+<body class="min-h-screen">
+<header class="vx-navbar">
+  <a class="vx-brand" href="index.html">vx-css</a>
+  <nav class="vx-nav"><a class="vx-nav-link" href="index.html">Core</a><a class="vx-nav-link" href="pro.html">Pro components</a><a class="vx-nav-link" href="editor.html">Full editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html">Forms and layout</a><a class="vx-nav-link" href="media.html" aria-current="page">Media and charts</a><a class="vx-nav-link" href="blocks.html">Page blocks</a><a class="vx-nav-link" href="admin.html">Admin kit</a></nav>
+</header>
+<main class="vx-container py-8 space-y-14">
+  <section class="space-y-2"><h1 class="text-3xl font-bold">Media, charts and utilities</h1><p class="text-muted-fg">Attribute driven. Charts and QR codes are drawn as SVG with no libraries.</p></section>
+
+  <section class="space-y-4" id="carousel"><h2 class="text-2xl font-semibold">1. Carousel and lightbox</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div id="car" data-vx-carousel data-loop aria-label="Featured"><div class="vx-slide"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236366f1%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ec4899%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3ESlide%20one%3C/text%3E%3C/svg%3E" alt="Slide one"></div><div class="vx-slide"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2314b8a6%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233b82f6%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3ESlide%20two%3C/text%3E%3C/svg%3E" alt="Slide two"></div><div class="vx-slide"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f59e0b%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ef4444%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3ESlide%20three%3C/text%3E%3C/svg%3E" alt="Slide three"></div></div>
+      <div data-vx-lightbox id="lbg" class="grid grid-cols-2 gap-3"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230ea5e9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%236366f1%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EPhoto%20A%3C/text%3E%3C/svg%3E" alt="Photo A" class="rounded-lg" style="width:100%"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2322c55e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2314b8a6%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EPhoto%20B%3C/text%3E%3C/svg%3E" alt="Photo B" class="rounded-lg" style="width:100%"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f97316%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e11d48%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EPhoto%20C%3C/text%3E%3C/svg%3E" alt="Photo C" class="rounded-lg" style="width:100%"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23a855f7%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233b82f6%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EPhoto%20D%3C/text%3E%3C/svg%3E" alt="Photo D" class="rounded-lg" style="width:100%"></div>
+    </div><p class="text-sm text-muted-fg">Swipe, arrow keys, dots. Click a photo to open the gallery viewer.</p></section>
+
+  <section class="space-y-4" id="compare"><h2 class="text-2xl font-semibold">2. Before and after, signature, copy</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div data-vx-compare id="cmp"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2364748b%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23334155%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EBefore%3C/text%3E%3C/svg%3E" alt="Before"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f59e0b%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ef4444%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27360%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27195%27%20font-family%3D%27sans-serif%27%20font-size%3D%2754%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EAfter%3C/text%3E%3C/svg%3E" alt="After"></div>
+      <div class="space-y-3"><canvas id="sig" data-vx-signature width="360" height="140" data-clear="#sigclear" data-target="#sigval" aria-label="Signature pad"></canvas>
+        <input type="hidden" id="sigval"><button class="vx-btn" id="sigclear" type="button">Clear</button>
+        <div class="flex gap-2 items-center"><input class="vx-input" id="cpy" value="npm i vx-css" readonly><button class="vx-btn vx-btn-primary" id="cpybtn" data-vx-copy="#cpy" type="button">Copy</button></div>
+      </div></div></section>
+
+  <section class="space-y-4" id="charts"><h2 class="text-2xl font-semibold">3. Charts</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="vx-card p-4"><div id="ch-line" data-vx-chart="line" data-title="Revenue" data-prefix="RM " data-labels='["Jan","Feb","Mar","Apr","May","Jun"]' data-series='[{"name":"2026","values":[12000,15500,14200,19800,23100,26400]},{"name":"2025","values":[9000,11000,12500,13000,15200,17000]}]'></div></div>
+      <div class="vx-card p-4"><div id="ch-bar" data-vx-chart="bar" data-title="Signups" data-labels='["Mon","Tue","Wed","Thu","Fri"]' data-series='[{"name":"Web","values":[40,55,38,70,62]},{"name":"App","values":[22,30,41,28,50]}]'></div></div>
+      <div class="vx-card p-4"><div id="ch-donut" data-vx-chart="donut" data-center="64%" data-labels='["Direct","Search","Social","Email"]' data-values='[400,300,200,100]'></div></div>
+      <div class="vx-card p-4"><div id="ch-stack" data-vx-chart="stacked" data-labels='["Q1","Q2","Q3","Q4"]' data-series='[{"name":"A","values":[10,14,9,18]},{"name":"B","values":[7,8,12,9]},{"name":"C","values":[3,5,4,8]}]'></div></div>
+      <div class="vx-card p-4"><div id="ch-gauge" data-vx-chart="gauge" data-value="72" data-max="100" data-suffix="%" data-title="CPU load" data-height="180"></div></div>
+      <div class="vx-card p-4"><div id="ch-heat" data-vx-chart="heat" data-labels='["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]' data-series='[{"name":"Morning","values":[2,5,4,6,8,3,1]},{"name":"Noon","values":[6,9,8,9,12,7,4]},{"name":"Night","values":[3,4,5,5,9,11,8]}]'></div></div>
+    </div>
+    <div class="flex gap-6 items-center"><span>Visitors <span id="ch-spark" data-vx-chart="spark" data-values="[3,5,4,8,6,9,12,10]"></span></span><div class="vx-stat"><span class="vx-stat-label">Orders</span><span class="vx-stat-value" id="cnt" data-vx-counter="12840">0</span><span class="vx-stat-delta is-up">+8.2%</span></div></div></section>
+
+  <section class="space-y-4" id="qr"><h2 class="text-2xl font-semibold">4. QR code</h2>
+    <div class="flex gap-6 items-center flex-wrap"><div id="qr1" data-vx-qr="https://example.com/vx" data-size="180"></div><div class="space-y-2"><input class="vx-input" id="qrin" value="https://example.com/vx" aria-label="QR text"><p class="text-sm text-muted-fg">Edit the text and the code redraws.</p></div></div></section>
+
+  <section class="space-y-4" id="pickers"><h2 class="text-2xl font-semibold">5. Pickers, tooltip, popover, JSON</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-3"><label class="vx-label" for="col">Colour</label><input class="vx-input" id="col" data-vx-color value="#6366f1">
+        <label class="vx-label" for="tm">Time</label><input id="tm" data-vx-time="12" data-step="30" value="09:30">
+        <div class="flex gap-3"><button class="vx-btn" id="tipbtn" data-vx-tip="Saves the draft" type="button">Hover me</button>
+        <button class="vx-btn" id="popbtn" data-vx-popover="#pop1" aria-expanded="false" type="button">Open popover</button></div>
+        <div id="pop1" hidden><strong>Popover</strong><p class="text-sm">Any content goes here. Esc or an outside click closes it.</p></div>
+        <div>Offer ends in <b id="cd" data-vx-countdown="2099-01-01T00:00:00Z"></b></div></div>
+      <pre id="js" data-vx-json data-open="2" class="vx-json">{"name":"vx-css","version":"0.3","tags":["css","ui"],"engine":{"php":true,"node":true,"stats":{"rules":563}},"ok":true,"next":null}</pre>
+    </div>
+    <div data-vx-marquee="18" id="mq" class="py-3 text-muted-fg"><span>Free CSS framework</span><span>563 rules</span><span>Liquid glass</span><span>3D layer</span><span>Rich editor</span></div></section>
+
+  <section class="space-y-4" id="helpers"><h2 class="text-2xl font-semibold">6. CSS helpers</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <ol class="vx-timeline"><li><time>9:00</time>Order placed</li><li><time>11:30</time>Packed</li><li><time>Tomorrow</time>Out for delivery</li></ol>
+      <div class="vx-card"><div class="vx-empty"><div class="vx-empty-icon">&#128269;</div><h3>No results</h3><p>Try another search.</p></div></div>
+      <div class="space-y-2"><div class="vx-skeleton vx-skeleton-circle"></div><div class="vx-skeleton vx-skeleton-text"></div><div class="vx-skeleton vx-skeleton-text" style="width:70%"></div><div class="vx-avatar-group"><span class="vx-avatar">A</span><span class="vx-avatar">B</span><span class="vx-avatar">C</span></div></div>
+    </div></section>
+</main>
+<script>document.getElementById('qrin').addEventListener('input',function(e){document.getElementById('qr1').setAttribute('data-vx-qr',e.target.value)});</script>
+</body></html>

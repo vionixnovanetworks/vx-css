@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vx-css - example</title>
+<!-- 1. One stylesheet. Built by `php bin/vx build`, it contains ONLY the classes used on this page. -->
+<link rel="stylesheet" href="../dist/vx.css">
+<!-- 2. Optional: behaviours for tabs, modal, dropdown, toast, theme switching (data attributes only). -->
+<script src="../dist/vx.ui.js" defer></script>
+</head>
+<body class="min-h-screen">
+
+<!-- ============================ NAVBAR ============================ -->
+<header class="vx-navbar">
+  <a href="#" class="flex items-center gap-2 font-bold text-lg">
+    <span class="size-8 rounded-lg bg-gradient-to-br from-primary to-accent grid place-items-center text-white text-sm">vx</span>
+    vx-css
+  </a>
+  <nav class="hidden md:flex gap-1 ml-6">
+    <a class="vx-nav-link" aria-current="page" href="#utilities">Utilities</a>
+    <a class="vx-nav-link" href="#components">Components</a>
+    <a class="vx-nav-link" href="#effects">Effects</a>
+    <a class="vx-nav-link" href="#responsive">Responsive</a>
+    <a class="vx-nav-link" href="editor.html">Editor</a><a class="vx-nav-link" href="dnd.html">Drag and drop</a><a class="vx-nav-link" href="3d.html">3D</a><a class="vx-nav-link" href="components.html">Forms and layout</a><a class="vx-nav-link" href="media.html">Media and charts</a><a class="vx-nav-link" href="pro.html">Pro components <span class="vx-badge vx-badge-accent">new</span></a>
+  </nav>
+  <div class="ml-auto flex items-center gap-2">
+    <div class="hidden sm:flex gap-1" role="group" aria-label="Theme">
+      <button class="vx-btn vx-btn-ghost vx-btn-sm aria-pressed:bg-surface-2" data-vx-theme="">Default</button>
+      <button class="vx-btn vx-btn-ghost vx-btn-sm aria-pressed:bg-surface-2" data-vx-theme="ocean">Ocean</button>
+      <button class="vx-btn vx-btn-ghost vx-btn-sm aria-pressed:bg-surface-2" data-vx-theme="sunset">Sunset</button>
+      <button class="vx-btn vx-btn-ghost vx-btn-sm aria-pressed:bg-surface-2" data-vx-theme="forest">Forest</button>
+    </div>
+    <button class="vx-btn vx-btn-outline vx-btn-sm" data-vx-dark-toggle aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="relative overflow-hidden bg-gradient-to-br from-primary via-accent to-secondary text-white">
+  <div class="absolute inset-0 bg-dots opacity-20"></div>
+  <div class="vx-container relative py-24 md:py-32 text-center">
+    <span class="vx-badge bg-white/20 text-white backdrop-blur">v0.1 · freemium · no CSS to write</span>
+    <h1 class="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight leading-none">Utility classes.<br>More control.</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg md:text-xl text-white/85">
+      Utility classes with a PHP engine, design tokens, themes, glass, fluid sizing and animations built in.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <button class="vx-btn vx-btn-lg bg-white text-primary hover:scale-105 shadow-xl" data-vx-toast="Hello from vx-css!" data-vx-toast-type="success">Show a toast</button>
+      <button class="vx-btn vx-btn-lg bg-white/15 text-white border-white/40 backdrop-blur hover:bg-white/25" data-vx-modal-open="#demo-modal">Open modal</button>
+    </div>
+  </div>
+</section>
+
+<main class="vx-container py-16 space-y-24">
+
+<!-- ============================ UTILITIES ============================ -->
+<section id="utilities" class="space-y-8 vx-reveal">
+  <div>
+    <h2 class="text-3xl font-bold">Utilities</h2>
+    <p class="mt-2 text-muted-fg">Every value comes from your tokens. Anything else goes in <code class="vx-kbd">[brackets]</code>.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="vx-card"><div class="vx-card-body">
+      <h3 class="vx-card-title">Spacing &amp; layout</h3>
+      <p class="vx-card-text">Scale-based, negatives and arbitrary values.</p>
+      <div class="mt-4 flex gap-2">
+        <div class="size-10 rounded bg-primary"></div>
+        <div class="size-10 rounded bg-accent ml-2"></div>
+        <div class="w-[37px] h-10 rounded bg-secondary"></div>
+        <div class="w-[calc(100%-7rem)] h-10 rounded bg-success"></div>
+      </div>
+      <code class="vx-code mt-4 text-xs">class="w-[37px] ml-2 size-10"</code>
+    </div></div>
+
+    <div class="vx-card"><div class="vx-card-body">
+      <h3 class="vx-card-title">Colours &amp; opacity</h3>
+      <p class="vx-card-text">Semantic tokens plus 10 palettes.</p>
+      <div class="mt-4 grid grid-cols-6 gap-1">
+        <div class="h-10 rounded bg-primary"></div><div class="h-10 rounded bg-secondary"></div><div class="h-10 rounded bg-accent"></div>
+        <div class="h-10 rounded bg-success"></div><div class="h-10 rounded bg-warning"></div><div class="h-10 rounded bg-danger"></div>
+        <div class="h-10 rounded bg-pink-100"></div><div class="h-10 rounded bg-pink-300"></div><div class="h-10 rounded bg-pink-500"></div>
+        <div class="h-10 rounded bg-pink-700"></div><div class="h-10 rounded bg-primary/50"></div><div class="h-10 rounded bg-primary/20"></div>
+      </div>
+    </div></div>
+
+    <div class="vx-card"><div class="vx-card-body">
+      <h3 class="vx-card-title">Typography</h3>
+      <p class="vx-card-text">Sizes, weights, tracking and gradients.</p>
+      <p class="mt-4 text-3xl font-black tracking-tight text-gradient bg-gradient-to-r from-primary to-accent">Gradient text</p>
+      <p class="mt-2 text-fluid-lg">Fluid text scales with the viewport.</p>
+      <p class="mt-2 text-sm uppercase tracking-widest text-muted-fg">Small caps label</p>
+    </div></div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">
+    <div class="rounded-xl bg-surface-2 p-6 shadow-inner">shadow-inner</div>
+    <div class="rounded-xl bg-surface p-6 shadow-lg">shadow-lg</div>
+    <div class="rounded-xl bg-surface p-6 shadow-glow">shadow-glow</div>
+    <div class="rounded-xl bg-surface p-6 ring-2 ring-primary">ring-2</div>
+  </div>
+</section>
+
+<!-- ============================ COMPONENTS ============================ -->
+<section id="components" class="space-y-10 vx-reveal">
+  <div>
+    <h2 class="text-3xl font-bold">Components</h2>
+    <p class="mt-2 text-muted-fg">Prefixed <code class="vx-kbd">vx-</code>, built on tokens, and any utility overrides them.</p>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="text-xl font-semibold">Buttons &amp; badges</h3>
+    <div class="flex flex-wrap items-center gap-3">
+      <button class="vx-btn vx-btn-primary">Primary</button>
+      <button class="vx-btn vx-btn-secondary">Secondary</button>
+      <button class="vx-btn vx-btn-accent">Accent</button>
+      <button class="vx-btn vx-btn-success">Success</button>
+      <button class="vx-btn vx-btn-danger">Danger</button>
+      <button class="vx-btn vx-btn-outline">Outline</button>
+      <button class="vx-btn vx-btn-soft">Soft</button>
+      <button class="vx-btn vx-btn-ghost">Ghost</button>
+      <button class="vx-btn vx-btn-glow rounded-full px-8">Glow + utilities</button>
+      <button class="vx-btn" disabled>Disabled</button>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span class="vx-badge">New</span><span class="vx-badge vx-badge-success">Active</span><span class="vx-badge vx-badge-warning">Pending</span>
+      <span class="vx-badge vx-badge-danger">Failed</span><span class="vx-badge vx-badge-info">Info</span><span class="vx-badge vx-badge-neutral">Draft</span>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <form class="vx-card" onsubmit="return false">
+      <div class="vx-card-header">Sign up form</div>
+      <div class="vx-card-body space-y-4">
+        <div class="vx-field"><label class="vx-label" for="n">Name</label><input id="n" class="vx-input" placeholder="Ada Lovelace"></div>
+        <div class="vx-field"><label class="vx-label" for="e">Email</label><input id="e" type="email" class="vx-input" placeholder="you@example.com"><span class="vx-hint">We never share it.</span></div>
+        <div class="vx-field"><label class="vx-label" for="r">Role</label>
+          <select id="r" class="vx-select"><option>Developer</option><option>Designer</option><option>Founder</option></select></div>
+        <div class="flex items-center justify-between">
+          <label class="vx-check"><input type="checkbox" checked> Subscribe</label>
+          <label class="vx-check">Notifications <input type="checkbox" class="vx-switch" checked></label>
+        </div>
+      </div>
+      <div class="vx-card-footer flex justify-end gap-2"><button class="vx-btn vx-btn-ghost">Cancel</button><button class="vx-btn">Create account</button></div>
+    </form>
+
+    <div class="space-y-4">
+      <div class="vx-alert vx-alert-success"><div><p class="vx-alert-title">Saved</p><p>Your changes were published.</p></div></div>
+      <div class="vx-alert vx-alert-warning"><div><p class="vx-alert-title">Heads up</p><p>Your licence renews in 7 days.</p></div></div>
+      <div class="vx-alert vx-alert-danger"><div><p class="vx-alert-title">Payment failed</p><p>Please update your card.</p></div></div>
+      <div class="space-y-2">
+        <div class="vx-progress"><span style="--value:72%"></span></div>
+        <div class="flex items-center gap-3 text-sm text-muted-fg"><div class="vx-spinner text-primary"></div> Loading…</div>
+        <div class="vx-skeleton h-4 w-2/3"></div><div class="vx-skeleton h-4 w-1/2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vx-table-wrap">
+    <table class="vx-table vx-table-hover">
+      <thead><tr><th>Site</th><th>Plan</th><th>Status</th><th class="text-right">Revenue</th></tr></thead>
+      <tbody>
+        <tr><td class="font-medium">Tuition Centre A</td><td>Pro</td><td><span class="vx-badge vx-badge-success">Active</span></td><td class="text-right tabular-nums">RM 590</td></tr>
+        <tr><td class="font-medium">Shop B</td><td>Business</td><td><span class="vx-badge vx-badge-warning">Trial</span></td><td class="text-right tabular-nums">RM 0</td></tr>
+        <tr><td class="font-medium">School C</td><td>Pro</td><td><span class="vx-badge vx-badge-danger">Expired</span></td><td class="text-right tabular-nums">RM 590</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div data-vx-tabs class="vx-card vx-card-body">
+      <div class="vx-tablist" role="tablist">
+        <button class="vx-tab" role="tab" data-vx-tab="t1" aria-selected="true">Overview</button>
+        <button class="vx-tab" role="tab" data-vx-tab="t2">Features</button>
+        <button class="vx-tab" role="tab" data-vx-tab="t3">Pricing</button>
+      </div>
+      <div class="vx-tabpanel" id="t1" role="tabpanel">Tabs work from data attributes and support arrow keys.</div>
+      <div class="vx-tabpanel" id="t2" role="tabpanel" hidden>No JavaScript to write. ARIA is handled for you.</div>
+      <div class="vx-tabpanel" id="t3" role="tabpanel" hidden>Free core, paid premium components.</div>
+    </div>
+
+    <div class="space-y-4">
+      <div class="vx-accordion" data-vx-accordion="single">
+        <details class="vx-accordion-item" open><summary>Do I need Node?</summary><div class="vx-accordion-body">No. The PHP engine builds the CSS on any cPanel host.</div></details>
+        <details class="vx-accordion-item"><summary>Can I use my own values?</summary><div class="vx-accordion-body">Yes: <code>w-[37px]</code>, <code>bg-[#0f0]</code>, <code>grid-cols-[1fr_2fr]</code>.</div></details>
+        <details class="vx-accordion-item"><summary>Is it safe for user-edited content?</summary><div class="vx-accordion-body">Arbitrary values are sanitised, so no CSS injection.</div></details>
+      </div>
+      <div class="flex gap-3 items-center">
+        <div data-vx-dropdown>
+          <button class="vx-btn vx-btn-outline" data-vx-dropdown-trigger aria-expanded="false">Menu ▾</button>
+          <div class="vx-dropdown-menu">
+            <button class="vx-dropdown-item">Profile</button><button class="vx-dropdown-item">Settings</button>
+            <div class="vx-dropdown-sep"></div><button class="vx-dropdown-item text-danger">Sign out</button>
+          </div>
+        </div>
+        <span class="vx-avatar">AL</span>
+        <button class="vx-btn vx-btn-soft vx-btn-sm" data-vx-tip="I'm a tooltip">Hover me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EFFECTS ============================ -->
+<section id="effects" class="space-y-8 vx-reveal">
+  <div><h2 class="text-3xl font-bold">Effects</h2><p class="mt-2 text-muted-fg">Glass, liquid glass, filters, transforms and animations are utilities too.</p></div>
+
+  <div class="relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-pink-500 via-violet-500 to-teal-400">
+    <div class="absolute -top-10 -left-10 size-48 rounded-full bg-amber-300 blur-2xl animate-float"></div>
+    <div class="absolute -bottom-12 right-10 size-56 rounded-full bg-pink-400 blur-2xl animate-pulse"></div>
+    <div class="relative grid sm:grid-cols-2 gap-4">
+      <div class="glass rounded-2xl p-6 text-white"><h3 class="font-semibold text-lg">glass</h3><p class="text-white/80 text-sm">Frosted surface from one class.</p></div>
+      <div class="glass-strong rounded-2xl p-6 text-white"><h3 class="font-semibold text-lg">glass-strong</h3><p class="text-white/80 text-sm">More blur, more body.</p></div>
+    </div>
+  </div>
+
+  <!-- Liquid glass: move the pointer over the cards, press the buttons -->
+  <div class="relative overflow-hidden rounded-3xl p-6 md:p-10 min-h-[26rem] bg-gradient-to-br from-blue-500 via-violet-500 to-pink-500">
+    <div class="absolute top-6 left-10 size-40 rounded-full bg-amber-300 blur-xl animate-float"></div>
+    <div class="absolute bottom-4 right-16 size-52 rounded-full bg-teal-300 blur-xl animate-pulse"></div>
+    <div class="absolute top-1/2 left-1/3 size-32 rounded-full bg-pink-300 blur-lg animate-bounce"></div>
+    <div class="relative space-y-6">
+      <div class="vx-liquid vx-liquid-nav"><a aria-current="page" href="#">Home</a><a href="#">Music</a><a href="#">Photos</a><a href="#">Search</a></div>
+      <div class="grid md:grid-cols-3 gap-4 text-white">
+        <div class="vx-liquid vx-liquid-interactive p-6"><h3 class="text-lg font-semibold">vx-liquid</h3><p class="text-sm text-white/85 mt-1">Rim light, blur and a sheen that follows your pointer.</p></div>
+        <div class="vx-liquid vx-liquid-dark vx-liquid-interactive p-6"><h3 class="text-lg font-semibold">vx-liquid-dark</h3><p class="text-sm text-white/80 mt-1">For bright backgrounds.</p></div>
+        <div class="vx-liquid vx-liquid-tint vx-liquid-interactive p-6"><h3 class="text-lg font-semibold">vx-liquid-tint</h3><p class="text-sm text-white/85 mt-1">Tinted with your primary colour.</p></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="vx-liquid vx-liquid-btn">Play</button>
+        <button class="vx-liquid vx-liquid-btn vx-liquid-tint">Follow</button>
+        <button class="vx-liquid vx-liquid-btn vx-liquid-dark">Share</button>
+        <span class="liquid-glass rounded-full px-4 py-2 text-sm text-white">utility: liquid-glass</span>
+        <span class="liquid-glass-clear rounded-full px-4 py-2 text-sm text-white">liquid-glass-clear</span>
+        <span class="liquid-glass-dark rounded-full px-4 py-2 text-sm">liquid-glass-dark</span>
+        <span class="liquid-glass liquid-refract rounded-2xl px-5 py-4 text-sm text-white">liquid-refract (Chrome)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center text-sm overflow-hidden p-2">
+    <div class="rounded-xl bg-primary text-white p-6 hover:-translate-y-2 hover:rotate-3 transition duration-300">hover lift</div>
+    <div class="rounded-xl bg-accent text-white p-6 hover:scale-110 transition duration-300 ease-spring">hover scale</div>
+    <div class="rounded-xl bg-success text-white p-6 animate-bounce">bounce</div>
+    <div class="rounded-xl bg-warning text-black p-6 animate-wiggle">wiggle</div>
+    <div class="rounded-xl bg-danger text-white p-6 animate-ping">ping</div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-4 text-center text-xs">
+    <div class="rounded-xl overflow-hidden"><div class="h-24 bg-gradient-to-r from-amber-400 to-red-500"></div><p class="p-2">normal</p></div>
+    <div class="rounded-xl overflow-hidden"><div class="h-24 bg-gradient-to-r from-amber-400 to-red-500 grayscale"></div><p class="p-2">grayscale</p></div>
+    <div class="rounded-xl overflow-hidden"><div class="h-24 bg-gradient-to-r from-amber-400 to-red-500 hue-rotate-90 saturate-150"></div><p class="p-2">hue-rotate-90 saturate-150</p></div>
+  </div>
+</section>
+
+<!-- ============================ RESPONSIVE ============================ -->
+<section id="responsive" class="space-y-8 vx-reveal">
+  <div><h2 class="text-3xl font-bold">Responsive</h2><p class="mt-2 text-muted-fg">Breakpoints, container queries and auto-fit grids. Resize the window.</p></div>
+
+  <div class="rounded-xl border p-4">
+    <p class="mb-3 text-sm font-medium">grid-fit-48 : as many 12rem columns as fit, no breakpoints needed</p>
+    <div class="grid grid-fit-48 gap-3">
+      <div class="rounded-lg bg-primary/10 p-4">1</div><div class="rounded-lg bg-primary/20 p-4">2</div><div class="rounded-lg bg-primary/30 p-4">3</div>
+      <div class="rounded-lg bg-primary/40 p-4">4</div><div class="rounded-lg bg-primary/50 p-4">5</div>
+    </div>
+  </div>
+
+  <div class="@container rounded-xl border p-4">
+    <p class="mb-3 text-sm font-medium">Container query: stacks until its own box is 28rem wide</p>
+    <div class="flex flex-col @md:flex-row gap-3">
+      <div class="flex-1 rounded-lg bg-accent/20 p-4">Left</div><div class="flex-1 rounded-lg bg-accent/30 p-4">Right</div>
+    </div>
+  </div>
+
+  <div class="rounded-xl p-6 text-white text-center font-semibold bg-secondary md:bg-primary xl:bg-accent">
+    <span class="md:hidden">&lt; md (secondary)</span><span class="hidden md:inline xl:hidden">md to xl (primary)</span><span class="hidden xl:inline">xl and up (accent)</span>
+  </div>
+</section>
+
+</main>
+
+<section class="vx-container pb-16"><div class="vx-liquid vx-liquid-tint rounded-3xl p-8 text-center bg-gradient-to-r from-primary to-accent"><h2 class="text-2xl font-bold text-white">Pro components</h2><p class="text-white/85 mt-2">Date picker, combobox, data table, kanban, calendar, gantt, command palette, file manager, rich text editor and more.</p><a href="pro.html" class="vx-liquid vx-liquid-btn mt-5 inline-flex">See them all</a></div></section>
+
+<footer class="border-t py-10 text-center text-sm text-muted-fg">vx-css 0.1.0 · built with <code class="vx-kbd">php bin/vx build</code></footer>
+
+<!-- ============================ MODAL ============================ -->
+<dialog id="demo-modal" class="vx-modal">
+  <div class="vx-modal-body">
+    <h2 class="vx-modal-title">A native &lt;dialog&gt; modal</h2>
+    <p class="mt-2 text-sm text-muted-fg">Focus trapping, Escape to close and backdrop click come with the browser plus a few lines of vx-ui.js.</p>
+  </div>
+  <div class="vx-modal-actions"><button class="vx-btn vx-btn-ghost" data-vx-modal-close>Close</button><button class="vx-btn" data-vx-modal-close data-vx-toast="Confirmed">Confirm</button></div>
+</dialog>
+
+</body>
+</html>

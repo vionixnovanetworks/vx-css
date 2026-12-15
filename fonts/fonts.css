@@ -1,0 +1,28 @@
+/* vx-css bundled fonts (all OFL). Browsers only download the families you use. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("files/inter-400.woff") format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("files/inter-500.woff") format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("files/inter-600.woff") format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("files/inter-700.woff") format("woff")}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url("files/roboto-100-900.woff") format("woff")}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url("files/open-sans-300-800.woff") format("woff")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("files/montserrat-100-900.woff") format("woff")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:300;font-display:swap;src:url("files/poppins-300.woff") format("woff")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url("files/poppins-400.woff") format("woff")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url("files/poppins-500.woff") format("woff")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url("files/poppins-700.woff") format("woff")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url("files/dm-sans-100-1000.woff") format("woff")}
+@font-face{font-family:"Fira Sans";font-style:normal;font-weight:300;font-display:swap;src:url("files/fira-sans-300.woff") format("woff")}
+@font-face{font-family:"Fira Sans";font-style:normal;font-weight:400;font-display:swap;src:url("files/fira-sans-400.woff") format("woff")}
+@font-face{font-family:"Fira Sans";font-style:normal;font-weight:500;font-display:swap;src:url("files/fira-sans-500.woff") format("woff")}
+@font-face{font-family:"Fira Sans";font-style:normal;font-weight:700;font-display:swap;src:url("files/fira-sans-700.woff") format("woff")}
+@font-face{font-family:"Bitter";font-style:normal;font-weight:100 900;font-display:swap;src:url("files/bitter-100-900.woff") format("woff")}
+@font-face{font-family:"Crimson Text";font-style:normal;font-weight:400;font-display:swap;src:url("files/crimson-400.woff") format("woff")}
+@font-face{font-family:"Crimson Text";font-style:normal;font-weight:600;font-display:swap;src:url("files/crimson-600.woff") format("woff")}
+@font-face{font-family:"Crimson Text";font-style:normal;font-weight:700;font-display:swap;src:url("files/crimson-700.woff") format("woff")}
+@font-face{font-family:"Gelasio";font-style:normal;font-weight:400 700;font-display:swap;src:url("files/gelasio-400-700.woff") format("woff")}
+@font-face{font-family:"Cardo";font-style:normal;font-weight:400;font-display:swap;src:url("files/cardo-400.woff") format("woff")}
+@font-face{font-family:"Cardo";font-style:normal;font-weight:700;font-display:swap;src:url("files/cardo-700.woff") format("woff")}
+@font-face{font-family:"Anonymous Pro";font-style:normal;font-weight:400;font-display:swap;src:url("files/anonymous-pro-400.woff") format("woff")}
+@font-face{font-family:"Anonymous Pro";font-style:normal;font-weight:700;font-display:swap;src:url("files/anonymous-pro-700.woff") format("woff")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("files/anton-400.woff") format("woff")}
+@font-face{font-family:"Archivo Black";font-style:normal;font-weight:400;font-display:swap;src:url("files/archivo-black-400.woff") format("woff")}

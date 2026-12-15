@@ -1,0 +1,78 @@
+{
+  "name": "vx-css",
+  "version": "0.4.0-beta.5",
+  "description": "Utility-first CSS with built-in components, pro components, 3D and more. PHP or Node build, no CSS to write.",
+  "bin": {
+    "vx": "bin/vx.js",
+    "vx-css": "bin/vx.js"
+  },
+  "main": "js/vx-node.js",
+  "files": [
+    "LICENSE",
+    "bin",
+    "js",
+    "css",
+    "fonts",
+    "dist",
+    "rules",
+    "themes",
+    "src",
+    "blocks",
+    "packages",
+    "vx.php",
+    "vx.config.json",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "keywords": [
+    "css",
+    "utility-first",
+    "css-framework",
+    "components",
+    "ui-kit",
+    "php",
+    "design-tokens"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
+  "scripts": {
+    "build": "node bin/vx.js build --full --bundles=all",
+    "minify": "node tools/minify-js.js",
+    "test": "node tests/run.js && node tests/parity-build.js && node tests/source-test.js && node tests/composer-test.js && node tests/theme-test.js && node tests/theme-contrast.js && node tests/config-merge-test.js && node packages/node/test-express.js",
+    "themes": "node tools/make-themes.js"
+  },
+  "exports": {
+    ".": {
+      "style": "./dist/vx.min.css",
+      "default": "./js/vx-node.js"
+    },
+    "./postcss": "./js/vx-postcss.js",
+    "./vite": "./js/vx-vite.js",
+    "./ui": "./dist/vx.ui.min.js",
+    "./pro": "./dist/vx.pro.min.js",
+    "./runtime": "./dist/vx.runtime.min.js",
+    "./css": "./dist/vx.min.css",
+    "./dist/*": "./dist/*",
+    "./js/*": "./js/*",
+    "./css/*": "./css/*",
+    "./packages/*": "./packages/*",
+    "./rules/*": "./rules/*",
+    "./themes/*": "./themes/*",
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vionix-nova-network/vx-css.git"
+  },
+  "homepage": "https://github.com/vionix-nova-network/vx-css#readme",
+  "bugs": {
+    "url": "https://github.com/vionix-nova-network/vx-css/issues"
+  },
+  "author": "Vionix Nova Network"
+}

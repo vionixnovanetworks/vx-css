@@ -1,0 +1,13 @@
+<div class="vx-auth">
+  <form class="vx-auth-card" data-vx-validate novalidate action="/login" method="post">
+    <div class="vx-admin-brand"><i></i> Your App</div>
+    <div><h1>Welcome back</h1><p class="vx-muted">Sign in to continue.</p></div>
+    <div class="vx-field"><label class="vx-label" for="lg-email">Email</label><input class="vx-input" id="lg-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="vx-field"><label class="vx-label" for="lg-pw">Password</label><input class="vx-input" id="lg-pw" name="password" type="password" required minlength="8" autocomplete="current-password" data-vx-strength="off"></div>
+    <div class="flex items-center justify-between text-sm"><label class="flex items-center gap-2"><input type="checkbox" name="remember"> Remember me</label><a href="/forgot">Forgot password?</a></div>
+    <button class="vx-btn vx-btn-primary" type="submit">Sign in</button>
+    <div class="vx-auth-divider">or</div>
+    <button class="vx-btn" type="button">Continue with Google</button>
+    <p class="vx-muted text-center">No account? <a href="/register">Create one</a></p>
+  </form>
+</div>

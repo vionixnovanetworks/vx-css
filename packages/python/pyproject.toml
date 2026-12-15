@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vx-css"
+version = "0.1.0"
+description = "vx-css helpers for Django, Flask and FastAPI: build the CSS, print the tags, sanitise HTML."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "See the vx-css licence" }
+keywords = ["css", "django", "flask", "fastapi", "utility-first"]
+
+[tool.setuptools]
+packages = ["vx_css", "vx_css.templatetags"]
